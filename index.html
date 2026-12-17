@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تطبيقات المجالات الكهربائية — أ. محمد عمران</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10243f;--blue:#1769aa;--teal:#0f8b8d;--gold:#e0a100;--red:#c0392b;--green:#1e8e5a;--purple:#6c48b8;--bg:#f2f6fb;--card:#fff;--ink:#1c2733;--line:#dbe4ef}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+header{background:linear-gradient(120deg,var(--navy),var(--blue) 60%,var(--teal));color:#fff;padding:22px 16px;text-align:center}
+header h1{font-size:clamp(1.3rem,4vw,2.1rem);font-weight:900}
+header p{opacity:.92;font-size:.95rem}
+nav{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 10px #0002;display:flex;gap:6px;overflow-x:auto;padding:8px 10px}
+nav button{flex:0 0 auto;border:0;background:#eaf1f9;border-radius:20px;padding:7px 15px;font:600 .9rem Cairo,Tahoma;cursor:pointer;color:var(--navy)}
+nav button.on{background:var(--navy);color:#fff}
+main{max-width:1100px;margin:auto;padding:16px}
+section.page{display:none}section.page.on{display:block}
+h2{color:var(--navy);font-size:1.4rem;border-right:6px solid var(--gold);padding-right:10px;margin:14px 0}
+h3{color:var(--blue);font-size:1.1rem;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #10243f0d}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.grid .card{margin:0}
+ul,ol{padding-right:22px}
+.f{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.law{background:#fff8e1;border:2px solid var(--gold);border-radius:12px;padding:8px;text-align:center;font-size:1.3rem;font-weight:700;margin:8px 0}
+.law .f{display:block}
+.btn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:7px 16px;font:600 .9rem Cairo,Tahoma;cursor:pointer;margin:4px}
+.btn.alt{background:#e7eef7;color:var(--navy)}.btn.g{background:var(--green)}.btn.r{background:var(--red)}.btn.on{background:var(--navy);color:#fff}
+input,select,textarea{font:inherit;border:1px solid #b9c8da;border-radius:8px;padding:5px 9px;max-width:100%;background:#fff}
+input[type=range]{width:100%;padding:0;border:0}
+canvas{width:100%;height:auto;background:#fbfdff;border:1px solid var(--line);border-radius:12px;touch-action:none;display:block}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:8px 0}
+.ctrl label{background:#f4f8fc;border-radius:10px;padding:6px 10px;font-weight:600;font-size:.9rem}
+.ctrl b{color:var(--red);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.out{background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:600}
+.task{background:#eafaf4;border-right:5px solid var(--green);border-radius:8px;padding:8px 12px;margin:8px 0}
+.note{background:#fdecea;border-right:5px solid var(--red);border-radius:8px;padding:8px 12px;margin:8px 0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:7px;text-align:center}
+th{background:var(--navy);color:#fff}
+.tw{overflow-x:auto}
+.sum{border-radius:16px;color:#fff;padding:16px;box-shadow:0 5px 14px #0002}
+.sum h3{color:#fff;border-bottom:1px solid #ffffff55;padding-bottom:4px}
+.c1{background:#1769aa}.c2{background:#0f8b8d}.c3{background:#6c48b8}.c4{background:#c05621}.c5{background:#1e8e5a}.c6{background:#a83262}.c7{background:#8a6d00}.c8{background:#34495e}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.flow span{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:6px 14px;font-weight:700}
+.tag{display:inline-block;border-radius:20px;padding:0 10px;font-size:.75rem;font-weight:700;margin:2px;background:#e8eef8;color:var(--navy)}
+.tag.t{background:#fff0c2;color:#7a5600}.tag.h{background:#f1e8ff;color:var(--purple)}
+.opt{display:block;width:100%;text-align:right;border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;margin:5px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:#e3f7ec;border-color:var(--green)}.opt.no{background:#fdecea;border-color:var(--red)}
+.opt:disabled{cursor:default}
+.why{background:#f4f8fc;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:.93rem}
+.hidden{display:none!important}
+.bar{height:12px;background:#dfe8f3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);width:0}
+.step{border-right:4px solid var(--blue);background:#f4f8fc;margin:6px 0;padding:5px 10px;border-radius:8px}
+#cert{border:10px double var(--gold);background:#fffdf5;text-align:center;padding:30px 16px;border-radius:8px}
+#cert h2{border:0;font-size:2rem}
+.big{font-size:1.7rem;font-weight:900;color:var(--blue)}
+body.editing [data-e]{outline:2px dashed var(--gold);outline-offset:2px;background:#fffbe9;color:var(--ink)}
+body.editing .sum[data-e],body.editing .sum [data-e]{color:var(--ink)}
+body.editing .sum h3{color:var(--ink)}
+#editbar{position:fixed;bottom:10px;left:10px;z-index:30;background:#fff;border:2px solid var(--gold);border-radius:12px;padding:6px;box-shadow:0 4px 16px #0004;max-width:95vw}
+footer{text-align:center;padding:24px;color:#567;font-size:.85rem}
+@media print{nav,header,footer,#editbar,.noprint{display:none!important}body{background:#fff}section.page{display:none!important}section.page.on{display:block!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+<h1 data-e="h1">⚡ 9-2 تطبيقات المجالات الكهربائية</h1>
+<p data-e="h2">فيزياء — الصف الثالث الثانوي | منصة تفاعلية وفق نموذج 5E</p>
+<p data-e="h3">إعداد وإشراف: أ. محمد عمران — مدارس الأنجال الأهلية بالأحساء</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- HOME -->
+<section class="page" id="home" data-t="🏠 الرئيسية">
+<h2>أهداف الدرس</h2>
+<div class="card" data-e="goals"><ul>
+<li>تُعرِّف فرق الجهد الكهربائي.</li>
+<li>تحسب فرق الجهد من خلال الشغل اللازم لتحريك شحنة.</li>
+<li>تصف كيف تتوزع الشحنات على الموصلات المصمتة والمجوفة.</li>
+<li>تحل بعض المسائل على السعة الكهربائية.</li>
+</ul></div>
+<h2>رحلتك مع نموذج 5E</h2>
+<div class="grid">
+<div class="card"><h3>1. التهيئة Engage</h3>مواقف حياتية تثير تساؤلك.<br><button class="btn" data-go="engage">ابدأ</button></div>
+<div class="card"><h3>2. الاستكشاف Explore</h3>سبع محاكيات تجرّب فيها بنفسك.<br><button class="btn" data-go="explore">استكشف</button></div>
+<div class="card"><h3>3. التفسير Explain</h3>الشرح والقوانين وتطبيق على كل قانون.<br><button class="btn" data-go="explain">افهم</button></div>
+<div class="card"><h3>4. التوسع Elaborate</h3>تطبيقات حياتية ومسائل الكتاب.<br><button class="btn" data-go="elab">توسّع</button></div>
+<div class="card"><h3>5. التقويم Evaluate</h3>100 سؤال على نمط التحصيلي وشهادة.<br><button class="btn" data-go="quiz">اختبر نفسك</button></div>
+</div>
+<div class="card"><b>كلمات مفتاحية:</b> <span class="tag">فرق الجهد الكهربائي</span><span class="tag">الفولت</span><span class="tag">سطح تساوي الجهد</span><span class="tag">المكثف الكهربائي</span><span class="tag">السعة الكهربائية</span></div>
+</section>
+
+<!-- ENGAGE -->
+<section class="page" id="engage" data-t="1️⃣ التهيئة">
+<h2>التهيئة: فكّر قبل أن تعرف</h2>
+<p>اختر توقعك في كل موقف، ثم تحقّق منه. لا تُحتسب هذه الإجابات في الدرجة.</p>
+<div id="hooks"></div>
+<div class="card" data-e="kwl"><h3>ماذا أعرف؟ وماذا أريد أن أعرف؟</h3>
+<p>راجع ما تعلمته: المجال الكهربائي <span class="f">E = F/q</span> ووحدته <span class="f">N/C</span>، وطاقة وضع الجاذبية التي تزداد كلما رفعت جسمًا عكس قوة الجاذبية.</p>
+<p><b>السؤال المحوري:</b> إذا كان رفع الحجر يخزّن طاقة، فماذا يحدث عندما نُبعد شحنة موجبة عن شحنة سالبة؟</p></div>
+<div class="card"><h3>دفتر توقعاتي</h3><textarea id="kwl" rows="3" style="width:100%" placeholder="أريد أن أعرف..."></textarea></div>
+</section>
+
+<!-- EXPLORE -->
+<section class="page" id="explore" data-t="2️⃣ المحاكاة">
+<h2>الاستكشاف: مختبر المحاكاة</h2>
+<div id="simtabs" class="noprint"></div>
+
+<div class="card sim" id="s1"><h3>① الشغل وطاقة الوضع وفرق الجهد</h3>
+<div class="task">اسحب شحنة الاختبار الموجبة من A إلى مواضع مختلفة حول الشحنة المصدر. متى يكون الشغل الذي تبذله موجبًا؟ ومتى يكون صفرًا؟</div>
+<div class="ctrl"><label>شحنة المصدر (nC): <b id="s1qv"></b><input type="range" id="s1q" min="-10" max="10" value="-5"></label>
+<label>شحنة الاختبار (µC): <b id="s1tv"></b><input type="range" id="s1t" min="1" max="10" value="2"></label></div>
+<canvas id="c1" width="760" height="380"></canvas><div class="out" id="o1"></div></div>
+
+<div class="card sim" id="s2"><h3>② فرق الجهد في مجال كهربائي منتظم (لوحان متوازيان)</h3>
+<div class="task">ضاعف المسافة مع ثبات E: ماذا يحدث لفرق الجهد؟ ثم اسحب البروتون رأسيًا وأفقيًا، وقارن.</div>
+<div class="ctrl"><label>شدة المجال E (N/C): <b id="s2ev"></b><input type="range" id="s2e" min="200" max="6000" step="100" value="1800"></label>
+<label>المسافة بين اللوحين d (cm): <b id="s2dv"></b><input type="range" id="s2d" min="0.5" max="5" step="0.1" value="1.5"></label></div>
+<canvas id="c2" width="760" height="360"></canvas><div class="out" id="o2"></div>
+<button class="btn" id="s2rec">📋 سجّل القراءة</button><button class="btn alt" id="s2clr">مسح</button>
+<div class="tw"><table><thead><tr><th><span class="f">E (N/C)</span></th><th><span class="f">d (m)</span></th><th><span class="f">ΔV (V)</span></th><th><span class="f">ΔV/d</span></th></tr></thead><tbody id="s2tb"></tbody></table></div></div>
+
+<div class="card sim" id="s3"><h3>③ سطوح تساوي الجهد</h3>
+<div class="task">حرّك النقطة B على الدائرة المنقطة نفسها المارة بالنقطة A. ما قيمة فرق الجهد؟ ثم أبعدها عنها.</div>
+<div class="ctrl"><label>شحنة المصدر (nC): <b id="s3qv"></b><input type="range" id="s3q" min="-10" max="10" value="5"></label></div>
+<canvas id="c3" width="760" height="420"></canvas><div class="out" id="o3"></div></div>
+
+<div class="card sim" id="s4"><h3>④ تجربة قطرة الزيت لمليكان</h3>
+<div class="task">اضبط فرق الجهد حتى تتعلق القطرة، ثم احسب عدد الإلكترونات الفائضة n، وتحقّق من حسابك. كرّر مع قطرات أخرى: هل وجدت n كسرًا؟</div>
+<div class="ctrl"><label>فرق الجهد ΔV (V): <b id="s4vv"></b><input type="range" id="s4v" min="0" max="1500" value="0"></label>
+<label>المسافة d (cm): <b id="s4dv"></b><input type="range" id="s4d" min="0.5" max="2" step="0.1" value="1.2"></label></div>
+<canvas id="c4" width="760" height="360"></canvas><div class="out" id="o4"></div>
+<button class="btn" id="s4new">💧 قطرة جديدة</button> <label>إجابتي: n = <input type="number" id="s4n" style="width:80px"></label><button class="btn g" id="s4chk">تحقّق</button><span id="s4res"></span></div>
+
+<div class="card sim" id="s5"><h3>⑤ توزيع الشحنات بين كرتين موصلتين</h3>
+<div class="task">اجعل للكرتين الشحنة نفسها ونصفَي قطر مختلفين ثم صِلْهما. في أي اتجاه تنتقل الشحنة؟ وهل تتساوى الشحنتان أم الجهدان؟</div>
+<div class="ctrl">
+<label>نصف قطر A (cm): <b id="s5r1v"></b><input type="range" id="s5r1" min="2" max="12" value="4"></label>
+<label>نصف قطر B (cm): <b id="s5r2v"></b><input type="range" id="s5r2" min="2" max="12" value="10"></label>
+<label>شحنة A (nC): <b id="s5q1v"></b><input type="range" id="s5q1" min="-20" max="20" value="10"></label>
+<label>شحنة B (nC): <b id="s5q2v"></b><input type="range" id="s5q2" min="-20" max="20" value="10"></label></div>
+<canvas id="c5" width="760" height="380"></canvas><div class="out" id="o5"></div>
+<button class="btn g" id="s5go">🔗 صِل الكرتين بسلك</button><button class="btn alt" id="s5rs">إعادة</button></div>
+
+<div class="card sim" id="s6"><h3>⑥ الشحنات والمجال على الموصلات، والتأريض</h3>
+<div class="task">قارن بين الكرة المصمتة والمجوفة والجسم المدبب: أين تستقر الشحنات؟ وأين تكون خطوط المجال أكثر تقاربًا؟ ثم أرِّض الموصل.</div>
+<button class="btn on" data-sh="solid">كرة مصمتة</button><button class="btn alt" data-sh="hollow">كرة مجوفة</button><button class="btn alt" data-sh="pear">جسم مدبب</button><button class="btn alt" data-sh="car">سيارة (قفص فاراداي)</button><button class="btn r" id="s6g">⏚ تأريض</button><button class="btn alt" id="s6c">إعادة الشحن</button>
+<canvas id="c6" width="760" height="360"></canvas><div class="out" id="o6"></div></div>
+
+<div class="card sim" id="s7"><h3>⑦ المكثف الكهربائي وسعته</h3>
+<div class="task">غيّر فرق الجهد فقط: هل تتغير السعة C؟ ثم غيّر المساحة والمسافة والمادة العازلة.</div>
+<div class="ctrl">
+<label>مساحة اللوح A (cm²): <b id="s7av"></b><input type="range" id="s7a" min="50" max="500" step="10" value="200"></label>
+<label>المسافة d (mm): <b id="s7dv"></b><input type="range" id="s7d" min="0.2" max="3" step="0.1" value="1"></label>
+<label>فرق الجهد ΔV (V): <b id="s7vv"></b><input type="range" id="s7v" min="1" max="30" value="12"></label>
+<label>المادة العازلة <select id="s7k"><option value="1">هواء (1)</option><option value="3.5">ورق (3.5)</option><option value="5">ميكا (5)</option></select></label></div>
+<canvas id="c7" width="760" height="340"></canvas><div class="out" id="o7"></div>
+<p>للإثراء: <span class="f">C = κε₀A/d</span>، حيث κ ثابت العزل و <span class="f">ε₀ = 8.85×10⁻¹² F/m</span></p></div>
+<div class="card">روابط إثرائية: <a href="https://phet.colorado.edu/ar/simulations/charges-and-fields" target="_blank" rel="noopener">PhET: الشحنات والمجالات</a> — <a href="https://phet.colorado.edu/ar/simulations/capacitor-lab-basics" target="_blank" rel="noopener">PhET: مختبر المكثفات</a></div>
+</section>
+
+<!-- EXPLAIN -->
+<section class="page" id="explain" data-t="3️⃣ الشرح">
+<h2>التفسير: شرح الدرس كاملًا</h2>
+<div class="card" data-e="x1"><h3>1) الطاقة والجهد الكهربائيان</h3>
+<p>عندما ترفع كرة تبذل شغلًا ضد الجاذبية فتزداد طاقة وضعها. وبالمثل، الشحنتان المختلفتان تتجاذبان، فإذا أبعدت إحداهما عن الأخرى بذلت شغلًا يُختزن في النظام على شكل <b>طاقة وضع كهربائية</b>، وكلما كانت شحنة الاختبار أكبر كانت الزيادة في طاقة الوضع أكبر.</p>
+<p>القوة المؤثرة في شحنة الاختبار تعتمد على مقدارها q، أما المجال <span class="f">E = F/q</span> فهو القوة لكل وحدة شحنة ولا يعتمد عليها. وبالطريقة نفسها نعرّف <b>فرق الجهد الكهربائي</b>: الشغل اللازم لتحريك شحنة اختبار موجبة بين نقطتين في مجال كهربائي مقسومًا على مقدار تلك الشحنة.</p>
+<div class="law"><span class="f">ΔV = W / q</span></div>
+<p>ويقاس بوحدة الفولت: <span class="f">1 V = 1 J/C</span>، ويُقاس بجهاز الفولتمتر.</p></div>
+<div class="card" data-e="x2"><h3>2) إشارة فرق الجهد</h3>
+<ul>
+<li>إبعاد شحنة اختبار موجبة عن شحنة سالبة (من A إلى B): نبذل شغلًا عليها فيكون <span class="f">ΔV</span> موجبًا، أي أن الجهد يزداد.</li>
+<li>إعادتها من B إلى A: يكون فرق الجهد سالبًا، مساويًا في المقدار ومعاكسًا في الإشارة.</li>
+<li>فرق الجهد لا يعتمد على المسار، بل على موقعي النقطتين فقط، ولا يعتمد على مقدار شحنة الاختبار.</li>
+<li>حول شحنة موجبة يقل الجهد كلما ابتعدنا عنها، وحول شحنة سالبة يزداد.</li>
+<li>الجهد الكهربائي يقاس بالنسبة إلى مرجع (الأرض غالبًا جهدها صفر)، والمهم دائمًا هو <b>فرق</b> الجهد.</li></ul></div>
+<div class="card" data-e="x3"><h3>3) سطح تساوي الجهد</h3>
+<p>هو موضعان أو أكثر داخل المجال الكهربائي فرق الجهد بينها صفر. مثاله: المسار الدائري حول شحنة نقطية؛ فالقوة (باتجاه نصف القطر) عمودية على الحركة، فلا يُبذل شغل: <span class="f">W = 0 ⇒ ΔV = 0</span>.</p></div>
+<div class="card" data-e="x4"><h3>4) الجهد في مجال كهربائي منتظم</h3>
+<p>نحصل على مجال منتظم بين لوحين موصلين متوازيين أحدهما موجب والآخر سالب. مقداره واتجاهه ثابتان (عدا عند الحواف)، واتجاهه من اللوح الموجب إلى السالب.</p>
+<p>الاشتقاق: <span class="f">ΔV = W/q = Fd/q = (F/q)d = Ed</span></p>
+<div class="law"><span class="f">ΔV = E d</span></div>
+<p>يزداد الجهد كلما تحركنا عكس اتجاه المجال (نحو اللوح الموجب). ولاحظ أن <span class="f">1 V/m = 1 N/C</span>.</p></div>
+<div class="card" data-e="x5"><h3>5) تجربة قطرة الزيت لمليكان</h3>
+<p>أول من قاس شحنة الإلكترون عمليًا هو الأمريكي روبرت مليكان عام 1909م. يُرذّ الزيت في الهواء فتُشحن قطراته بالاحتكاك، وتسقط بعضها خلال فتحة إلى ما بين لوحين متوازيين. يُضبط فرق الجهد حتى تتعلق القطرة، فتتساوى القوة الكهربائية (إلى أعلى) مع الوزن (إلى أسفل):</p>
+<div class="law"><span class="f">qE = mg ⇒ q = mg d / ΔV</span></div>
+<p>ولإيجاد وزن القطرة الصغيرة جدًا يُلغى المجال وتُقاس <b>السرعة الحدية</b> لسقوطها، ثم يُحسب الوزن بمعادلة خاصة.</p>
+<p><b>النتيجة:</b> شحنة أي قطرة مضاعف صحيح للمقدار <span class="f">1.60×10⁻¹⁹ C</span>، أي أن <b>الشحنة مكماة</b>:</p>
+<div class="law"><span class="f">q = n e</span></div></div>
+<div class="card" data-e="x6"><h3>6) توزيع الشحنات</h3>
+<p>يتزن النظام عندما تكون طاقته أقل ما يمكن. عند تلامس كرة مشحونة مع أخرى متعادلة مماثلة تنتقل الشحنات لأن بينهما فرق جهد، ويتوقف الانتقال عندما <b>يتساوى الجهدان</b> (<span class="f">ΔV = 0</span>).</p>
+<ul><li>كرتان متماثلتان: تتقاسمان الشحنة الكلية بالتساوي.</li>
+<li>كرتان مختلفتا الحجم ولهما الشحنة نفسها: جهد الصغرى أعلى، فتنتقل الشحنة من الصغرى إلى الكبرى حتى يتساوى الجهدان، فتحمل الكبرى شحنة أكبر.</li></ul>
+<p><b>التأريض:</b> وصل الجسم بالأرض لتفريغ شحنته الزائدة؛ فالأرض كرة كبيرة جدًا تستقبل الشحنة حتى يصبح فرق الجهد بينها وبين الجسم صفرًا. ومن تطبيقاته توصيل صهريج البنزين بالأرض حتى لا تحدث شرارة تشعل الأبخرة، وتأريض الحاسوب لحمايته.</p></div>
+<div class="card" data-e="x7"><h3>7) المجالات الكهربائية بالقرب من الموصلات</h3>
+<ul><li>تتوزع الشحنات على <b>السطح الخارجي</b> للموصل المشحون، مصمتًا كان أو مجوفًا، فتبتعد عن بعضها أقصى ما يمكن.</li>
+<li>المجال <b>داخل</b> الموصل يساوي صفرًا؛ لذا تحميك السيارة المغلقة (قفص فاراداي) من البرق.</li>
+<li>سطح الموصل سطح تساوي جهد، وخطوط المجال عمودية عليه.</li>
+<li>المجال خارج الموصل يعتمد على شكله: يكون أقوى عند الأجزاء <b>المدببة</b> لتقارب الشحنات فيها.</li>
+<li>المجال الشديد جدًا يسارع الإلكترونات والأيونات فتؤيّن ذرات الهواء، فيتكوّن وهج وردي أو شرارة.</li>
+<li><b>مانعة الصواعق:</b> قضيب مدبب يجعل المجال قرب طرفه كبيرًا، فيتكون مسار موصل ينقل الشحنة بأمان إلى الأرض.</li></ul></div>
+<div class="card" data-e="x8"><h3>8) تخزين الشحنات: المكثف</h3>
+<p>عند رفع جسم تُختزن طاقة في مجال الجاذبية، ويمكن أيضًا تخزين الطاقة في المجال الكهربائي. في عام 1746م اخترع الهولندي بيتر فان مشنبروك قارورة صغيرة لتخزين الشحنات سميت <b>قارورة ليدن</b>.</p>
+<p><b>المكثف الكهربائي:</b> موصلان بينهما مادة عازلة، يحملان شحنتين متساويتين في المقدار ومختلفتين في النوع. النسبة بين الشحنة وفرق الجهد ثابتة لكل مكثف وتسمى <b>السعة الكهربائية</b>:</p>
+<div class="law"><span class="f">C = q / ΔV</span></div>
+<p>وحدتها الفاراد: <span class="f">1 F = 1 C/V</span>. وهي وحدة كبيرة، فأغلب المكثفات بين <span class="f">10 pF</span> و <span class="f">500 µF</span>. السعة لا تعتمد على الشحنة ولا على فرق الجهد، وإنما على الأبعاد الهندسية للموصلين ونوع العازل.</p></div>
+
+<h2>القوانين وتطبيق على كل قانون</h2>
+<p>غيّر المعطيات وسيُحل التطبيق من جديد، أو اكتب إجابتك أولًا ثم تحقّق.</p>
+<div id="laws" class="grid"></div>
+
+<h2>أمثلة الكتاب المحلولة</h2>
+<div class="card" data-e="ex3"><h3>مثال 3: الشغل المبذول لنقل بروتون بين لوحين</h3>
+<p>لوحان متوازيان المسافة بينهما <span class="f">1.5 cm</span> وبينهما مجال <span class="f">1800 N/C</span>. احسب: (a) فرق الجهد (b) الشغل اللازم لنقل بروتون من اللوح السالب إلى الموجب.</p>
+<div class="step"><b>المعطيات:</b> <span class="f">E = 1800 N/C, d = 0.015 m, q = 1.60×10⁻¹⁹ C</span></div>
+<div class="step"><span class="f">ΔV = Ed = (1800)(0.015) = 27 V</span></div>
+<div class="step"><span class="f">W = qΔV = (1.60×10⁻¹⁹)(27) = 4.3×10⁻¹⁸ J</span></div></div>
+<div class="card" data-e="ex4"><h3>مثال 4: إيجاد شحنة قطرة زيت</h3>
+<p>وزن قطرة <span class="f">2.4×10⁻¹⁴ N</span>، والمسافة بين اللوحين <span class="f">1.2 cm</span>، وتعلقت عند <span class="f">450 V</span> واللوح العلوي موجب. ما شحنتها؟ وكم إلكترونًا فائضًا عليها؟</p>
+<div class="step"><span class="f">qE = F<sub>g</sub> ⇒ q = F<sub>g</sub>d/ΔV = (2.4×10⁻¹⁴)(0.012)/450 = 6.4×10⁻¹⁹ C</span></div>
+<div class="step"><span class="f">n = q/e = (6.4×10⁻¹⁹)/(1.60×10⁻¹⁹) = 4</span></div></div>
+</section>
+
+<!-- ELABORATE -->
+<section class="page" id="elab" data-t="4️⃣ التوسع">
+<h2>التوسع: المجالات الكهربائية في حياتنا</h2>
+<div class="grid">
+<div class="card" data-e="a1"><h3>⛽ صهريج الوقود</h3>يُوصل بالأرض بسلك قبل التفريغ لتسريب الشحنة الناتجة عن الاحتكاك ومنع الشرارة.</div>
+<div class="card" data-e="a2"><h3>🌩️ مانعة الصواعق</h3>طرفها المدبب يركز المجال ويصنع مسارًا آمنًا للشحنة إلى الأرض.</div>
+<div class="card" data-e="a3"><h3>🚗 السيارة والبرق</h3>الشحنات تبقى على السطح الخارجي، والمجال في الداخل صفر.</div>
+<div class="card" data-e="a4"><h3>📷 وميض الكاميرا</h3>مكثف يُشحن ببطء من البطارية ثم يفرغ طاقته دفعة واحدة.</div>
+<div class="card" data-e="a5"><h3>💓 جهاز الصدمات القلبية</h3>مكثف يخزن طاقة كبيرة ويطلقها خلال أجزاء من الثانية.</div>
+<div class="card" data-e="a6"><h3>💻 ذاكرة الحاسوب</h3>مكثفات سعتها من 0.5 إلى 1.0 فاراد تحمي الذاكرة من فقد بياناتها.</div></div>
+<div class="card" data-e="think"><h3>تحدي التفكير العليا</h3>
+<p>1. لماذا يقف الطائر على سلك ضغط عالٍ دون أن يصيبه أذى؟</p>
+<p>2. صمّم طريقة آمنة لتفريغ شحنة عربة معدنية في مختبر للمواد القابلة للاشتعال.</p>
+<p>3. مكثف مشحون ومفصول عن البطارية، أبعدنا لوحيه: ماذا يحدث لفرق الجهد؟ ولماذا؟</p></div>
+<details class="card"><summary><b>إجابات التحدي</b></summary><ol><li>قدماه على سلك واحد فجهداهما متساويان تقريبًا، فلا يمر في جسمه تيار يُذكر.</li><li>تُوصل بالأرض بسلك أو سلسلة موصلة قبل الاقتراب من المواد.</li><li>الشحنة ثابتة، والسعة تقل بزيادة المسافة، فيزداد <span class="f">ΔV = q/C</span>.</li></ol></details>
+<button class="btn" data-go="problems">انتقل إلى مسائل الكتاب ←</button>
+</section>
+
+<!-- PROBLEMS -->
+<section class="page" id="problems" data-t="✍️ المسائل">
+<h2>المسائل التدريبية (16 – 26) من الكتاب</h2>
+<p>حاول أولًا، ثم أظهر الحل خطوة خطوة.</p>
+<button class="btn alt" id="allsol">إظهار / إخفاء كل الحلول</button>
+<div id="probs"></div>
+</section>
+
+<!-- DEFINITIONS -->
+<section class="page" id="defs" data-t="📖 التعريفات والوحدات">
+<h2>التعريفات ووحدات القياس</h2>
+<div class="noprint"><button class="btn on" data-f="all">الكل</button><button class="btn alt" data-f="def">تعريفات</button><button class="btn alt" data-f="unit">وحدات قياس</button> <input id="dsearch" placeholder="🔍 ابحث..."></div>
+<div class="grid" id="defgrid"></div>
+<h2>جدول الوحدات المكافئة</h2>
+<div class="tw" data-e="eqt"><table><tr><th>الكمية</th><th>الرمز</th><th>الوحدة</th><th>الوحدات المكافئة</th></tr>
+<tr><td>فرق الجهد</td><td><span class="f">ΔV</span></td><td>فولت V</td><td><span class="f">J/C = N·m/C = C/F</span></td></tr>
+<tr><td>شدة المجال</td><td><span class="f">E</span></td><td><span class="f">N/C</span></td><td><span class="f">V/m = J/(C·m)</span></td></tr>
+<tr><td>السعة الكهربائية</td><td><span class="f">C</span></td><td>فاراد F</td><td><span class="f">C/V = C²/J</span></td></tr>
+<tr><td>الشغل والطاقة</td><td><span class="f">W</span></td><td>جول J</td><td><span class="f">N·m = C·V</span></td></tr>
+<tr><td>الشحنة</td><td><span class="f">q</span></td><td>كولوم C</td><td><span class="f">A·s = F·V = J/V</span></td></tr></table></div>
+<h2>البادئات</h2>
+<div class="flow"><span><span class="f">m = 10⁻³</span></span><span><span class="f">µ = 10⁻⁶</span></span><span><span class="f">n = 10⁻⁹</span></span><span><span class="f">p = 10⁻¹²</span></span><span><span class="f">1 cm = 10⁻² m</span></span></div>
+</section>
+
+<!-- SUMMARY -->
+<section class="page" id="summary" data-t="🗺️ الملخص البصري">
+<h2>الملخص البصري الشامل</h2>
+<div class="card"><div class="flow"><span>الشغل W</span>←<span>فرق الجهد ΔV = W/q</span>←<span>المجال المنتظم ΔV = Ed</span>←<span>مليكان q = ne</span>←<span>توزيع الشحنات</span>←<span>المكثف C = q/ΔV</span></div></div>
+<div class="grid">
+<div class="sum c1" data-e="m1"><h3>⚡ فرق الجهد</h3><div class="law" style="color:#222"><span class="f">ΔV = W/q</span></div>الشغل لكل وحدة شحنة. وحدته الفولت J/C. لا يعتمد على المسار.</div>
+<div class="sum c2" data-e="m2"><h3>⭕ تساوي الجهد</h3>فرق الجهد صفر، والشغل صفر.<br>مثل المسار الدائري حول شحنة نقطية، وسطح الموصل.</div>
+<div class="sum c3" data-e="m3"><h3>▦ المجال المنتظم</h3><div class="law" style="color:#222"><span class="f">ΔV = Ed</span></div>بين لوحين متوازيين، من الموجب إلى السالب، ثابت مقدارًا واتجاهًا.</div>
+<div class="sum c4" data-e="m4"><h3>💧 مليكان</h3>تعليق القطرة: <span class="f">qE = mg</span><br>الشحنة مكماة: <span class="f">q = ne</span><br><span class="f">e = 1.60×10⁻¹⁹ C</span></div>
+<div class="sum c5" data-e="m5"><h3>🔁 توزيع الشحنات</h3>تنتقل من الجهد الأعلى إلى الأقل حتى يتساوى الجهدان. الكرة الأكبر تأخذ شحنة أكبر.</div>
+<div class="sum c6" data-e="m6"><h3>⏚ التأريض</h3>وصل الجسم بالأرض حتى يصبح فرق الجهد صفرًا. يحمي الصهاريج والأجهزة.</div>
+<div class="sum c7" data-e="m7"><h3>🛡️ الموصلات</h3>الشحنات على السطح الخارجي، المجال بالداخل صفر، وأقوى ما يكون عند الأطراف المدببة.</div>
+<div class="sum c8" data-e="m8"><h3>🔋 المكثف</h3><div class="law" style="color:#222"><span class="f">C = q/ΔV</span></div>تزداد السعة بزيادة المساحة وثابت العزل، وبنقصان المسافة.</div></div>
+<div class="card" data-e="errs"><h3>⚠️ أخطاء شائعة</h3><ul>
+<li>عدم تحويل <span class="f">cm</span> إلى <span class="f">m</span> و <span class="f">µC</span> إلى <span class="f">C</span>.</li>
+<li>الظن أن السعة تزداد بزيادة الشحنة.</li>
+<li>الظن أن الكرتين المختلفتين تتقاسمان الشحنة بالتساوي.</li>
+<li>الخلط بين C رمز السعة و C وحدة الكولوم.</li></ul></div>
+<button class="btn" onclick="window.print()">🖨️ طباعة الملخص</button>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz" data-t="5️⃣ التقويم والتحصيلي">
+<h2>التقويم: 100 سؤال على نمط التحصيلي</h2>
+<div class="card"><b id="qscore"></b><div class="bar"><i id="qbar"></i></div>
+<p>الإجابة تُعتمد من أول اختيار. بعد كل سؤال يظهر لك تفسير فكرته. وسم «من التجميعات» يعني أن السؤال مبني على أسئلة صفحات التجميعات أو ملخصاتها.</p></div>
+<div id="parts" class="noprint"></div>
+<div id="qlist"></div>
+</section>
+
+<!-- CERT -->
+<section class="page" id="certp" data-t="🏅 الشهادة">
+<h2 class="noprint">الشهادة الرقمية</h2>
+<div class="card noprint"><label>اسم الطالب: <input id="sname" placeholder="الاسم الثلاثي"></label> <button class="btn g" id="mkcert">إصدار الشهادة</button><p id="certmsg"></p></div>
+<div id="cert" class="hidden">
+<h2>🏅 شهادة إتقان</h2>
+<p data-e="c0">مدارس الأنجال الأهلية بالأحساء</p>
+<p>تشهد بأن الطالب</p><div class="big" id="cname"></div>
+<p data-e="c1">قد أتم درس «تطبيقات المجالات الكهربائية» وفق نموذج 5E</p>
+<p>وحصل على</p><div class="big" id="cgrade"></div><div id="crate" style="font-weight:700"></div>
+<p id="cdate"></p><p data-e="c2">معلم الفيزياء: أ. محمد عمران</p></div>
+<button class="btn hidden noprint" id="prcert">🖨️ طباعة / حفظ PDF</button>
+</section>
+
+<!-- TEACHER -->
+<section class="page" id="teacher" data-t="🔒 تعديل المنصة (الأدمن)">
+<h2>لوحة المعلم: تعديل المنصة</h2>
+<div class="card" id="login"><h3>🔒 دخول الأدمن: أ. محمد عمران</h3>
+<p>التعديل متاح للأدمن فقط.</p>
+<form id="loginf"><input type="password" id="pin" inputmode="numeric" autocomplete="off" placeholder="الرقم السري"> <button class="btn g">دخول</button></form><p id="pinmsg" role="status"></p></div>
+<div id="adminarea" class="hidden">
+<button class="btn alt" id="logout">🔒 تسجيل الخروج</button>
+<div class="card"><h3>1) تعديل النصوص</h3><p>فعّل وضع التعديل، ثم تنقّل بين الصفحات واضغط على أي إطار منقّط واكتب. اضغط «حفظ» ثم «تنزيل النسخة المعدلة» لتوزيعها على الطلاب.</p>
+<button class="btn" id="edon">✏️ تفعيل وضع التعديل</button></div>
+<div class="card"><h3>2) تعديل سؤال أو إضافة سؤال</h3>
+<p><label>رقم السؤال (1–100) <input type="number" id="en" min="1" max="100" style="width:90px"></label><button class="btn alt" id="eload">تحميل</button><button class="btn alt" id="enew">سؤال جديد</button></p>
+<p><textarea id="eq" rows="2" style="width:100%" placeholder="نص السؤال"></textarea></p>
+<p><input id="eo0" style="width:100%" placeholder="✅ الإجابة الصحيحة"></p>
+<p><input id="eo1" style="width:100%" placeholder="خيار خاطئ 1"></p>
+<p><input id="eo2" style="width:100%" placeholder="خيار خاطئ 2"></p>
+<p><input id="eo3" style="width:100%" placeholder="خيار خاطئ 3"></p>
+<p><textarea id="ei" rows="2" style="width:100%" placeholder="فكرة السؤال"></textarea></p>
+<button class="btn g" id="esave">حفظ السؤال</button><span id="emsg"></span>
+<p>الأسئلة الجديدة تظهر في قسم «أسئلة المعلم» ولا تدخل في درجة الشهادة.</p></div>
+<div class="card"><h3>3) الحفظ والمشاركة</h3>
+<button class="btn g" id="dl">⬇️ تنزيل النسخة المعدلة</button><button class="btn r" id="rsedit">استعادة النص الأصلي</button><button class="btn r" id="rsans">مسح إجابات هذا الجهاز</button></div>
+</div>
+</section>
+</main>
+<div id="editbar" class="hidden"><button class="btn g" id="edsave">💾 حفظ</button><button class="btn alt" id="edoff">إنهاء التعديل</button></div>
+<footer>إعداد وإشراف أ. محمد عمران — مدارس الأنجال الأهلية بالأحساء</footer>
+<script type="application/json" id="edits">{}</script>
+<script>
+// [السؤال, الصحيح, خطأ, خطأ, خطأ, فكرة السؤال, المستوى, من التجميعات]
+const PARTS=["فرق الجهد والشغل","المجال المنتظم وتساوي الجهد","قطرة الزيت لمليكان","توزيع الشحنات والموصلات","المكثف والسعة"];
+const T="تذكر",A="تطبيق",H="تفكير عليا";
+const BANK=[
+// ===== 1: فرق الجهد والشغل
+["نسبة الشغل اللازم لتحريك شحنة إلى مقدار تلك الشحنة هي","فرق الجهد الكهربائي","القوة الكهربائية","المجال الكهربائي","السعة الكهربائية","تعريف فرق الجهد: ΔV = W/q",T,1],
+["إذا بُذل شغل مقداره 8 J لتحريك شحنة 4 C من A إلى B، فإن فرق الجهد بينهما","2 V","0.5 V","32 V","1/32 V","ΔV = W/q = 8/4",A,1],
+["الشغل اللازم لتحريك شحنة 10 C خلال فرق جهد 6 V يساوي","60 J","1.7 J","6 J","16 J","W = qΔV = 10 × 6",A,1],
+["إذا بُذل شغل 30 J لتحريك شحنة خلال فرق جهد 90 V، فإن مقدار الشحنة","1/3 C","3 C","9 C","18 C","q = W/ΔV = 30/90",A,1],
+["أي الآتي يكافئ الفولت؟","J/C","J·C","J/A","J·A","من ΔV = W/q: وحدة الشغل على وحدة الشحنة",T,1],
+["الجهاز المستخدم لقياس فرق الجهد الكهربائي هو","الفولتمتر","الأميتر","الأوميتر","الكشاف الكهربائي","التمييز بين أجهزة القياس الكهربائية",T,0],
+["بُذل شغل 5×10⁻² J لنقل شحنة 2.5×10⁻⁴ C بين نقطتين. ما فرق الجهد بينهما؟","2×10² V","5×10² V","1.25×10⁻⁵ V","12.5×10⁶ V","ΔV = W/q مع الانتباه للأسس",A,1],
+["عند إبعاد شحنة اختبار موجبة عن شحنة سالبة فإن الجهد الكهربائي","يزداد","يقل","لا يتغير","ينعدم","نبذل شغلًا ضد قوة التجاذب فتزداد طاقة الوضع",T,0],
+["حول شحنة موجبة، كلما ابتعدنا عن الشحنة فإن الجهد الكهربائي","يقل","يزداد","يبقى ثابتًا","يتضاعف","شحنة الاختبار الموجبة تندفع مبتعدة، فطاقة وضعها تقل",H,0],
+["إذا كان فرق الجهد عند نقل شحنة من A إلى B يساوي 12 V، فإن فرق الجهد من B إلى A","−12 V","12 V","0 V","24 V","العكس يساوي المقدار ويعاكس الإشارة",A,0],
+["فرق الجهد بين نقطتين في مجال كهربائي يعتمد على","موقعي النقطتين","طول المسار بينهما","مقدار شحنة الاختبار","سرعة نقل الشحنة","فرق الجهد لا يعتمد على المسار",T,0],
+["إذا تضاعفت شحنة الاختبار المنقولة بين نقطتين ثابتتين، فإن فرق الجهد بينهما","لا يتغير","يتضاعف","يقل للنصف","يصبح أربعة أمثاله","الشغل يتضاعف مع q فتبقى النسبة ثابتة",H,0],
+["إذا تضاعفت شحنة الاختبار المنقولة بين نقطتين ثابتتين، فإن الشغل المبذول","يتضاعف","لا يتغير","يقل للنصف","ينعدم","W = qΔV و ΔV ثابت",H,0],
+["ما الشغل المبذول لتحريك شحنة 3.0 C خلال فرق جهد 1.5 V؟","4.5 J","2.0 J","0.5 J","1.5 J","W = qΔV (مسألة 19 في الكتاب)",A,0],
+["بطارية 12 V تختزن شحنة 1.44×10⁶ C. ما الشغل الذي يمكن أن تبذله؟","1.7×10⁷ J","1.2×10⁵ J","1.44×10⁶ J","8.3×10⁻⁶ J","W = qΔV (مسألة 20 في الكتاب)",A,0],
+["ما الشغل المبذول على إلكترون يعبر فرق جهد 18000 V؟","2.9×10⁻¹⁵ J","1.8×10⁴ J","8.9×10⁻²⁴ J","1.1×10²³ J","W = eΔV و e = 1.60×10⁻¹⁹ C",A,0],
+["شحنة 2 µC اكتسبت طاقة وضع 4×10⁻⁴ J عند نقلها. فرق الجهد يساوي","200 V","800 V","2 V","5×10⁻³ V","تحويل µC إلى C ثم ΔV = W/q",A,0],
+["طاقة الوضع الكهربائية لنظام من شحنتين مختلفتين تزداد عندما","تُبعد إحداهما عن الأخرى","تقترب إحداهما من الأخرى","تبقيان ساكنتين","تنعدم المسافة بينهما","الشغل ضد قوة التجاذب يُخزن طاقة وضع",H,0],
+["الكمية التي تمثل الشغل لكل وحدة شحنة، وتقابل في تعريفها المجال (القوة لكل وحدة شحنة)، هي","فرق الجهد","السعة","التيار","الشحنة","المقارنة بين E = F/q و ΔV = W/q",H,0],
+["إذا بذلت القوة الخارجية شغلًا صفرًا في نقل شحنة بين نقطتين (دون تغير سرعتها) فإن","النقطتين متساويتان في الجهد","المجال منعدم في كل مكان","الشحنة سالبة حتمًا","المسافة بين النقطتين صفر","W = 0 يعني ΔV = 0",H,0],
+// ===== 2: المجال المنتظم وتساوي الجهد
+["العلاقة بين فرق الجهد والمجال في مجال كهربائي منتظم هي","ΔV = Ed","ΔV = E/d","ΔV = d/E","ΔV = qE","اشتقاق: ΔV = Fd/q = Ed",T,1],
+["لوحان متوازيان البعد بينهما 0.75 cm والمجال 1200 N/C. فرق الجهد بينهما","9 V","16 V","900 V","1600 V","تحويل cm إلى m ثم ΔV = Ed",A,1],
+["لوحان متوازيان فرق الجهد بينهما 220 V والمسافة 5 cm. شدة المجال بينهما","4400 N/C","44 N/C","11 N/C","1100 N/C","E = ΔV/d مع d = 0.05 m",A,1],
+["البعد بين لوحين 8×10⁻⁴ m والمجال 4×10⁴ V/m. فرق الجهد","32 V","12 V","0.5 V","2×10⁻⁸ V","ΔV = Ed",A,1],
+["في مجال منتظم شدته 2000 N/C، ما فرق الجهد بين لوحين المسافة بينهما 3 m؟","6000 V","3000 V","600 V","300 V","ΔV = Ed = 2000×3",A,1],
+["فرق الجهد بين لوحين 125 V والمجال 4.25×10³ N/C. البعد بينهما تقريبًا","2.9 cm","34 cm","5.3 cm","0.29 cm","d = ΔV/E (مسألة 18)",A,0],
+["أي الوحدات الآتية تكافئ N/C؟","V/m","V·m","J/C","C/V","من E = ΔV/d",T,0],
+["اتجاه المجال المنتظم بين لوحين متوازيين يكون","من اللوح الموجب إلى السالب","من اللوح السالب إلى الموجب","موازيًا للوحين","دائريًا","اتجاه المجال هو اتجاه القوة على شحنة موجبة",T,1],
+["المجال الكهربائي بين لوحين متوازيين مشحونين (بعيدًا عن الحواف)","ثابت مقدارًا واتجاهًا","يزداد قرب اللوح الموجب","ينعدم في المنتصف","يتناقص مع مربع البعد","خاصية المجال المنتظم",T,1],
+["سطح تساوي الجهد هو موضعان أو أكثر فرق الجهد بينها","صفر","واحد فولت","أكبر ما يمكن","سالب دائمًا","تعريف سطح تساوي الجهد",T,1],
+["من سطوح تساوي الجهد حول شحنة نقطية","المسار الدائري","المسار المستقيم المار بالشحنة","مسار القطع المكافئ","المسار الإهليلجي","كل نقاط الدائرة على البعد نفسه من الشحنة",T,1],
+["إذا حُركت شحنة اختبار على مسار دائري حول شحنة سالبة، فإن فرق الجهد بين أي نقطتين على المسار","0","q/r","q/r²","q/K","القوة عمودية على الحركة فلا شغل",H,1],
+["عند تحريك شحنة على سطح تساوي الجهد تكون القوة الكهربائية بالنسبة للحركة","عمودية عليها","موازية لها","معاكسة لها","بزاوية 45°","لذلك الشغل صفر",H,0],
+["إذا تضاعفت المسافة بين لوحين مع ثبات شدة المجال، فإن فرق الجهد","يتضاعف","يقل للنصف","لا يتغير","يصبح أربعة أمثاله","ΔV تتناسب طرديًا مع d",H,0],
+["لوحان متصلان ببطارية (فرق الجهد ثابت). عند مضاعفة المسافة بينهما فإن شدة المجال","تقل إلى النصف","تتضاعف","لا تتغير","تصبح ربع قيمتها","E = ΔV/d مع ثبات ΔV",H,0],
+["أين يكون جهد شحنة اختبار موجبة أكبر في المجال المنتظم؟","قرب اللوح الموجب","قرب اللوح السالب","متساوٍ في كل المواضع","صفر قرب اللوح الموجب","يزداد الجهد عكس اتجاه المجال",T,1],
+["الشغل اللازم لنقل بروتون من اللوح السالب إلى الموجب إذا كان فرق الجهد 27 V","4.3×10⁻¹⁸ J","5.9×10⁻²¹ J","27 J","1.7×10²⁰ J","W = qΔV (مثال 3)",A,0],
+["المجال في مسارع جسيمات 4.5×10⁵ N/C. الشغل لتحريك بروتون 25 cm","1.8×10⁻¹⁴ J","7.2×10⁻¹⁴ J","1.1×10⁵ J","1.8×10⁻¹² J","W = qEd (مسألة 22)",A,0],
+["المجال بين لوحين 6000 N/C والمسافة 0.05 m. فرق الجهد","300 V","120 kV","30 V","3000 V","ΔV = Ed (مسألة 16)",A,0],
+["إلكترون تسارع من السكون خلال فرق جهد. إذا تضاعف فرق الجهد فإن طاقته الحركية النهائية","تتضاعف","تبقى ثابتة","تقل للنصف","تصبح أربعة أمثالها","الطاقة الحركية = الشغل = eΔV",H,0],
+// ===== 3: مليكان
+["العالم الذي أجرى تجربة قطرة الزيت وقاس شحنة الإلكترون","مليكان","رذرفورد","بلانك","شادويك","تاريخ التجربة (1909م)",T,1],
+["الهدف من تجربة قطرة الزيت لمليكان","قياس شحنة الإلكترون","قياس كتلة البروتون","حساب قيمة المقاومة","تحديد سبب الجاذبية","غرض التجربة",T,1],
+["لتتعلق قطرة الزيت في الهواء بين اللوحين يجب أن تكون","F_e = F_g","F_e > F_g","F_e < F_g","F_e = F_g²","الاتزان: محصلة القوى صفر",T,1],
+["قطرة زيت شحنتها −4.8×10⁻¹⁹ C. عدد الإلكترونات الفائضة عليها","3","2","4","5","n = q/e",A,1],
+["أي المقادير الآتية يمكن أن يكون شحنة جسم؟","3.2×10⁻¹⁹ C","10×10⁻¹⁹ C","5×10⁻¹⁹ C","4.4×10⁻¹⁹ C","الشحنة مضاعف صحيح لـ 1.6×10⁻¹⁹",H,1],
+["تراكم 4×10⁵ إلكترونًا إضافيًا على جسم متعادل. شحنته تصبح","−6.4×10⁻¹⁴ C","+6.4×10⁻¹⁴ C","−0.4×10⁻¹⁴ C","+0.4×10⁻¹⁴ C","q = ne وإشارة الإلكترونات سالبة",A,1],
+["إذا كانت e = −1.6×10⁻¹⁹ C فإن مقدار شحنة 6.24×10¹⁸ من الإلكترونات يساوي","1 C","1 A","1 N/C","1 V","تعريف الكولوم",T,1],
+["المقصود بأن الشحنة مكماة أنها","مضاعفات صحيحة لشحنة الإلكترون","يمكن أن تأخذ أي قيمة","ثابتة لكل الأجسام","تساوي صفرًا دائمًا","q = ne حيث n عدد صحيح",T,0],
+["في تجربة مليكان، القوة الكهربائية على القطرة المعلقة تتجه","إلى أعلى","إلى أسفل","أفقيًا","لا توجد قوة","تعاكس الوزن",T,1],
+["وزن قطرة 2.4×10⁻¹⁴ N، تعلقت عند 450 V والمسافة 1.2 cm. شحنتها","6.4×10⁻¹⁹ C","1.6×10⁻¹⁹ C","9×10⁻¹⁶ C","3.2×10⁻¹⁹ C","q = F_g d/ΔV (مثال 4)",A,0],
+["قطرة وزنها 1.9×10⁻¹⁴ N معلقة في مجال 6.0×10⁴ N/C. عدد الإلكترونات الفائضة","2","1","3","4","q = F_g/E ثم n = q/e (مسألة 24)",A,0],
+["قطرة وزنها 6.4×10⁻¹⁵ N تحمل إلكترونًا فائضًا واحدًا. المجال اللازم لتعليقها","4.0×10⁴ N/C","1.0×10⁻³³ N/C","4.0×10⁻⁴ N/C","2.5×10⁴ N/C","E = F_g/e (مسألة 25)",A,0],
+["قطرة موجبة وزنها 1.2×10⁻¹⁴ N بين لوحين البعد 0.64 cm وفرق الجهد 240 V. كم إلكترونًا فقدت؟","2","3","4","6","q = F_g d/ΔV = 3.2×10⁻¹⁹ (مسألة 26)",H,0],
+["لقطرة معلقة، إذا تضاعف فرق الجهد فجأة فإن القطرة","تتحرك إلى أعلى","تسقط إلى أسفل","تبقى معلقة","تفقد شحنتها","تصبح F_e ضعف الوزن",H,0],
+["قطرتان لهما الوزن نفسه وشحنة الأولى ضعف الثانية. فرق الجهد اللازم لتعليق الأولى","نصف ما للثانية","ضعف ما للثانية","مساوٍ للثانية","أربعة أمثال الثانية","ΔV = mgd/q تناسب عكسي مع q",H,0],
+["كيف أوجد مليكان وزن القطرة؟","من سرعتها الحدية عند إلغاء المجال","بميزان حساس","من حجم المرذاذ","من لون القطرة","الوزن صغير جدًا لا يقاس بالطرائق العادية",T,0],
+["قطرة تسقط بسرعة ثابتة دون مجال كهربائي. القوتان المؤثرتان","الوزن ومقاومة الهواء، وهما متساويتان","الوزن فقط","القوة الكهربائية والوزن","مقاومة الهواء فقط","السرعة الثابتة تعني محصلة صفرية (مسألة 23)",H,0],
+["تُشحن قطرات الزيت في التجربة عند خروجها من المرذاذ بطريقة","الدلك (الاحتكاك)","الحث","التأريض","التوصيل بالبطارية","طرق شحن الأجسام",T,0],
+["أيٌّ من التالي لا يمكن أن يكون عدد الإلكترونات الفائضة على قطرة؟","2.5","1","7","12","n عدد صحيح دائمًا",H,0],
+["إذا عُلقت قطرة عند ΔV والمسافة d، ثم ضوعفت المسافة، فلتبقى معلقة يجب أن يكون فرق الجهد","2ΔV","ΔV/2","ΔV","4ΔV","يلزم بقاء E ثابتًا و ΔV = Ed",H,0],
+// ===== 4: توزيع الشحنات والموصلات
+["تنتقل الشحنات بين جسمين متلامسين إذا","اختلف جهداهما","تساوت مساحتاهما","اختلفت مساحتاهما","تساوى جهداهما","فرق الجهد سبب انتقال الشحنة",T,1],
+["تلامست كرتان لهما الشحنة نفسها ومختلفتا الحجم، فإن","الشحنة تنتقل من الصغيرة إلى الكبيرة لوجود فرق جهد","الشحنة كلها تنتقل إلى الكبيرة","كلًّا منهما تحتفظ بشحنتها لتساوي الشحنتين","الشحنة تنتقل من الكبيرة إلى الصغيرة","الصغرى جهدها أعلى: V = kq/r",H,1],
+["يتوقف انتقال الشحنة بين موصلين متلامسين عندما","يتساوى جهداهما","تتساوى شحنتاهما دائمًا","تنعدم شحنة أحدهما","يتساوى حجماهما","شرط الاتزان: ΔV = 0",T,0],
+["كرتان متماثلتان، شحنة إحداهما +8 µC والأخرى متعادلة. بعد تلامسهما تصبح شحنة كل منهما","+4 µC","+8 µC","0 و +8 µC","+16 µC","التماثل يعني تقاسمًا بالتساوي",A,0],
+["كرتان متماثلتان شحنتاهما +10 nC و −4 nC تلامستا. شحنة كل منهما","+3 nC","+7 nC","+6 nC","−3 nC","(10 + (−4))/2",A,0],
+["كرتان موصلتان r_B = 3r_A اتصلتا بسلك، وشحنتهما الكلية 40 nC. شحنة الكبرى","30 nC","10 nC","20 nC","40 nC","عند تساوي الجهد تتناسب الشحنة مع نصف القطر",H,0],
+["تستقر الشحنات على الموصل المشحون المجوف","على سطحه الخارجي","على سطحه الداخلي","بالتساوي في حجمه","في مركزه","تتباعد الشحنات أقصى ما يمكن",T,0],
+["المجال الكهربائي داخل موصل متزن كهروستاتيكيًا","صفر","أكبر ما يمكن","يساوي المجال خارجه","سالب","لا حركة للشحنات داخله",T,0],
+["سبب أمان الجلوس داخل سيارة أثناء البرق","المجال داخل الهيكل المعدني صفر","إطاراتها المطاطية تمنع البرق","زجاجها عازل","لأنها صغيرة","قفص فاراداي",H,0],
+["يكون المجال خارج موصل مشحون غير منتظم الشكل أقوى","عند الأطراف المدببة","عند السطح المستوي","داخل الموصل","متساويًا في كل السطح","تقارب الشحنات عند الأجزاء الحادة",T,0],
+["خطوط المجال الكهربائي بالنسبة لسطح الموصل المتزن","عمودية عليه","مماسة له","موازية له","تدخل داخله","سطح الموصل سطح تساوي جهد",H,0],
+["وصل الجسم بالأرض للتخلص من الشحنة الزائدة يسمى","التأريض","الحث","التكمية","التكثيف","تعريف التأريض",T,0],
+["يُوصل صهريج البنزين بالأرض بسلك لكي","يمنع حدوث شرارة تشعل الأبخرة","يزيد سرعة تدفق البنزين","يبرد الوقود","يزيد وزن الصهريج","تفريغ شحنة الاحتكاك",A,0],
+["مبدأ عمل مانعة الصواعق","مجال كبير عند طرفها المدبب يصنع مسارًا إلى الأرض","تعزل المبنى عن الأرض","تخزن شحنة البرق في المبنى","تعدم الشحنة","المجال عند الأطراف الحادة",A,0],
+["الوهج المصاحب للتفريغ الكهربائي في الغازات سببه","تأين الذرات في مجال شديد","انعدام المجال","برودة الغاز","تكوّن نيوترونات","تسارع الإلكترونات والأيونات",T,0],
+["بعد تلامس كرة كبيرة وأخرى صغيرة مشحونتين واتزانهما يكون","الجهدان متساويين وشحنة الكبرى أكبر","الشحنتان متساويتين","جهد الصغرى أكبر","شحنة الصغرى أكبر","q تتناسب مع r عند تساوي V",H,0],
+["تعمل الأرض عند التأريض ككرة","كبيرة جدًا تستقبل الشحنة","صغيرة جدًا","عازلة","مشحونة موجبًا دائمًا","جهدها لا يتغير تقريبًا",T,0],
+["إذا لامست شخصًا كهرباء ساكنة حاسوبًا غير مؤرض فقد يتلف؛ بسبب","فرق الجهد بينهما","تساوي جهديهما","ثقل يد الشخص","انعدام الشحنة","انتقال مفاجئ للشحنة",A,0],
+["كرة موصلة مشحونة معزولة: الجهد على جميع نقاط سطحها","متساوٍ","أكبر في الأعلى","صفر دائمًا","يتغير مع الزمن","سطح الموصل سطح تساوي جهد",H,0],
+["كرتان لهما نصف القطر نفسه، شحنة A = +6 µC وشحنة B = +2 µC. بعد تلامسهما ينتقل من A إلى B","2 µC","4 µC","6 µC","0","الشحنة النهائية 4 µC لكل منهما",A,0],
+// ===== 5: المكثف والسعة
+["جهاز يستخدم لتخزين الشحنات الكهربائية","المكثف الكهربائي","جهاز مليكان","مولد فان دي جراف","الأميتر","وظيفة المكثف",T,1],
+["السعة الكهربائية لمكثف تعبر عن","كمية الشحنة المختزنة عند فرق جهد معين","عدد الإلكترونات في حزم الطاقة","شدة التيار المار في المقاومة","قدرة الجهاز على تحمل الصدمات","C = q/ΔV",T,1],
+["ما سعة مكثف تغير فرق جهده من 15 V إلى 19.5 V عند إضافة شحنة 4.5×10⁻⁵ C؟","1×10⁻⁵ F","4×10⁻⁵ F","3×10⁻⁵ F","5×10⁻⁵ F","C = Δq/ΔV",H,1],
+["مكثف سعته 6 µF وفرق جهده 30 V. شحنته","180 µC","5 µC","5 C","180 C","q = CΔV",A,1],
+["مكثف سعته 5 µF ازداد فرق جهده بمقدار 3 V، فإن شحنته","تزداد بمقدار 15×10⁻⁶ C","تقل بمقدار 15×10⁻⁶ C","تزداد بمقدار 6×10⁻⁵ C","تقل بمقدار 6×10⁻⁵ C","Δq = CΔV",A,1],
+["أربعة مكثفات (q بالـ µC ، ΔV بالـ V): الأول (6,3) ، الثاني (6,6) ، الثالث (3,6) ، الرابع (4,10). أقلها سعة","الرابع","الأول","الثاني","الثالث","احسب q/ΔV لكل منها: 2، 1، 0.5، 0.4",H,1],
+["مكثفان 3 µF و 5 µF موصولان على التوازي مع بطارية 12 V. العلاقة بين شحنتيهما","q₁ < q₂","q₁ = q₂","q₁ > q₂","q₁ ≥ q₂","الجهد متساوٍ في التوازي و q = CΔV",H,1],
+["إذا كان C وحدة الكولوم و V الفولت، فإن الفاراد يعادل","C/V","C·V","C²·V","C²/V","وحدة السعة",T,1],
+["السعة الكهربائية للمكثف تعتمد على","الأبعاد الهندسية للمكثف والعازل","فرق الجهد بين اللوحين","شحنة المكثف","جميع ما سبق","السعة خاصية للمكثف",T,1],
+["تزداد سعة المكثف ذي اللوحين المتوازيين عن طريق","نقصان المسافة وزيادة المساحة","نقصان مساحة اللوحين","زيادة المسافة بين اللوحين","زيادة المسافة ونقصان المساحة","العوامل الهندسية",T,1],
+["العلاقة البيانية بين الشحنة q (رأسيًا) وفرق الجهد ΔV (أفقيًا) لمكثف","خط مستقيم ميله السعة","منحنى تربيعي","خط أفقي","علاقة عكسية","q = CΔV",H,1],
+["في رسم q مع ΔV لعدة مكثفات، المكثف الأكبر سعة هو","صاحب الخط الأكبر ميلًا","صاحب الخط الأقل ميلًا","الأقرب للمحور الأفقي","كلها متساوية","الميل = q/ΔV",H,1],
+["إذا تضاعفت شحنة مكثف فإن سعته","لا تتغير","تتضاعف","تقل للنصف","تصبح أربعة أمثالها","يتضاعف الجهد وتبقى النسبة",H,0],
+["يتكون المكثف من","موصلين بينهما مادة عازلة","عازلين بينهما موصل","موصل واحد فقط","مقاومتين","تركيب المكثف",T,0],
+["شحنتا لوحي المكثف","متساويتان مقدارًا ومختلفتان نوعًا","متساويتان مقدارًا ونوعًا","مختلفتان مقدارًا","إحداهما صفر دائمًا","الشحن بانتقال الشحنة من لوح لآخر",T,1],
+["أول أداة لتخزين الشحنات الكهربائية","قارورة ليدن","عمود فولتا","مولد فان دي جراف","الكشاف الكهربائي","اخترعها مشنبروك 1746م",T,0],
+["مكثف شحنته 3×10⁻⁴ C وفرق جهده 60 V. سعته","5 µF","180 µF","20 µF","0.5 µF","C = q/ΔV ثم تحويل للميكرو",A,0],
+["مكثف سعته 10 µF يحمل 2×10⁻⁴ C. فرق الجهد بين لوحيه","20 V","2 V","0.05 V","200 V","ΔV = q/C",A,0],
+["مكثف مشحون مفصول عن البطارية، أُبعد لوحاه. فإن فرق الجهد","يزداد","يقل","لا يتغير","ينعدم","q ثابتة و C تقل",H,0],
+["أي المكثفات التالية يختزن شحنة أكبر عند الجهد نفسه؟","100 µF","10 µF","500 nF","900 pF","قارن بعد توحيد البادئات",A,0]
+];
+const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return JSON.parse(localStorage.getItem('efa_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('efa_'+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem('efa_'+k)}catch(e){}}};
+const E0=1.6e-19,K=9e9;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// عزل الرموز والأرقام لتظهر من اليسار إلى اليمين داخل النص العربي
+const LTR=/[(−\-+]*[A-Za-z0-9ΔεµΩ](?:[A-Za-z0-9ΔεµΩ_₁₂²³⁰¹⁴⁵⁶⁷⁸⁹⁻×÷\/=.·()+\-−<>≥≤°, ]*[A-Za-z0-9ΔεµΩ_₁₂²³⁰¹⁴⁵⁶⁷⁸⁹)°])?/g;
+function fm(s){s=String(s);let o='',i=0;s.replace(LTR,(m,p)=>{o+=esc(s.slice(i,p))+'<bdi dir="ltr">'+esc(m).replace(/_([egAB])/g,'<sub>$1</sub>')+'</bdi>';i=p+m.length;return m});return o+esc(s.slice(i))}
+const sup=n=>String(n).split('').map(c=>({'-':'⁻'}[c]||'⁰¹²³⁴⁵⁶⁷⁸⁹'[c])).join('');
+function num(x){if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);if(a>=1e4||a<1e-2){let e=Math.floor(Math.log10(a)),m=x/10**e;if(Math.abs(m)>=9.995){m/=10;e++}return +m.toFixed(2)+'×10'+sup(e)}return String(+x.toPrecision(3))}
+const L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+
+/* ===== التعديلات المحفوظة ===== */
+let emb={};try{emb=JSON.parse($('#edits').textContent)}catch(e){}
+const loc=store.get('edits')||{};
+const ED={t:{...emb.t,...loc.t},q:{...emb.q,...loc.q}};
+$$('[data-e]').forEach(el=>{const k=el.dataset.e;if(ED.t[k]!=null)el.innerHTML=ED.t[k]});
+
+/* ===== التنقل ===== */
+function go(id){$$('section.page').forEach(s=>s.classList.toggle('on',s.id===id));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));scrollTo(0,0)}
+$$('section.page').forEach(s=>{const b=document.createElement('button');b.textContent=s.dataset.t;b.dataset.p=s.id;b.onclick=()=>go(s.id);$('#nav').appendChild(b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+go('home');
+
+/* ===== التهيئة ===== */
+[['⛽ لماذا يُوصل صهريج الوقود بسلك إلى الأرض قبل تفريغه؟',['لتبريد الوقود','لتفريغ الشحنة ومنع حدوث شرارة','لتثبيت الصهريج'],1,'الاحتكاك يشحن الصهريج، والسلك ينقل الشحنة إلى الأرض قبل أن تحدث شرارة.'],
+['🚗 ضرب البرق سيارة مغلقة، فلماذا ينجو من بداخلها غالبًا؟',['بسبب الإطارات المطاطية','لأن الزجاج يمنع البرق','لأن الشحنات تبقى على السطح الخارجي للهيكل'],2,'المجال داخل الموصل المغلق يساوي صفرًا، ويسمى قفص فاراداي.'],
+['📷 كيف يعطي وميض الكاميرا ضوءًا قويًا من بطارية صغيرة؟',['مكثف يخزن الطاقة ثم يفرغها دفعة واحدة','البطارية تزيد سعتها فجأة','المصباح ينتج الطاقة بنفسه'],0,'المكثف يُشحن خلال ثوانٍ ويفرغ طاقته في جزء من الثانية.']]
+.forEach(([q,o,c,w],i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<h3 data-e="hook${i}">${ED.t['hook'+i]??q}</h3>`+o.map((t,j)=>`<button class="opt" data-j="${j}">${t}</button>`).join('')+'<div class="why hidden"></div>';
+d.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;$$('.opt',d).forEach((x,j)=>{x.disabled=true;x.classList.toggle('ok',j===c)});if(+b.dataset.j!==c)b.classList.add('no');const w2=$('.why',d);w2.classList.remove('hidden');w2.innerHTML=(+b.dataset.j===c?'✅ توقع صحيح! ':'🔎 لنصحح: ')+w};$('#hooks').appendChild(d)});
+$('#kwl').value=store.get('kwl')||'';$('#kwl').oninput=e=>store.set('kwl',e.target.value);
+
+/* ===== أدوات الرسم ===== */
+function ctx2(id){const c=$('#'+id),x=c.getContext('2d');c.width*=2;c.height*=2;x.scale(2,2);x.direction='rtl';return [c,x,c.width/2,c.height/2]}
+function ball(x,X,Y,r,col,t){x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=col;x.fill();if(t){x.fillStyle='#fff';x.font=`bold ${r*1.2}px Cairo,Tahoma`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,X,Y+1)}}
+function line(x,a,b,c,d,col='#789',w=1.5,dash=[]){x.beginPath();x.setLineDash(dash);x.moveTo(a,b);x.lineTo(c,d);x.strokeStyle=col;x.lineWidth=w;x.stroke();x.setLineDash([])}
+function arrow(x,a,b,c,d,col='#789',w=2){line(x,a,b,c,d,col,w);const g=Math.atan2(d-b,c-a);x.beginPath();x.moveTo(c,d);x.lineTo(c-9*Math.cos(g-.45),d-9*Math.sin(g-.45));x.lineTo(c-9*Math.cos(g+.45),d-9*Math.sin(g+.45));x.fillStyle=col;x.fill()}
+function txt(x,s,X,Y,col='#1c2733',sz=15){x.direction=/[\u0600-\u06FF]/.test(s)?'rtl':'ltr';x.fillStyle=col;x.font=`bold ${sz}px Cairo,Tahoma`;x.textAlign='center';x.textBaseline='middle';x.fillText(s,X,Y)}
+function circ(x,X,Y,r,col,dash=[6,6]){x.beginPath();x.setLineDash(dash);x.arc(X,Y,r,0,7);x.strokeStyle=col;x.lineWidth=1.5;x.stroke();x.setLineDash([])}
+function drag(c,W,H,move){let on=false;const p=e=>{const r=c.getBoundingClientRect();move((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)};c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);p(e)};c.onpointermove=e=>{if(on)p(e)};c.onpointerup=c.onpointercancel=()=>on=false}
+const v=id=>+$('#'+id).value,show=(id,s)=>$('#'+id).innerHTML=s;
+const onin=(ids,f)=>ids.forEach(i=>$('#'+i).addEventListener('input',f));
+const clamp=(a,b,c)=>Math.max(b,Math.min(c,a));
+const sc=q=>q>0?'#c0392b':q<0?'#1769aa':'#7f8c8d',sg=q=>q>0?'+':q<0?'−':'0';
+
+/* تبويبات المحاكاة */
+$$('.sim').forEach((s,i)=>{const b=document.createElement('button');b.className='btn '+(i?'alt':'on');b.textContent=$('h3',s).textContent;b.onclick=()=>{$$('.sim').forEach(t=>t.classList.toggle('hidden',t!==s));$$('#simtabs button').forEach(t=>t.className='btn '+(t===b?'on':'alt'))};$('#simtabs').appendChild(b);if(i)s.classList.add('hidden')});
+
+/* ① الشغل وفرق الجهد — 1 بكسل = 1 mm */
+{const [c,x,W,H]=ctx2('c1'),S=[260,190],A=[350,190];let B=[500,120];
+const draw=()=>{const Q=v('s1q')*1e-9,q=v('s1t')*1e-6,rA=.09,rB=Math.hypot(B[0]-S[0],B[1]-S[1])/1000,VA=K*Q/rA,VB=K*Q/rB,dV=VB-VA,Wk=q*dV;
+x.clearRect(0,0,W,H);circ(x,...S,90,'#aaa');for(let i=0;i<12&&Q;i++){const a=i*Math.PI/6,r1=28,r2=62;const p=[S[0]+r1*Math.cos(a),S[1]+r1*Math.sin(a)],n=[S[0]+r2*Math.cos(a),S[1]+r2*Math.sin(a)];Q>0?arrow(x,...p,...n,'#c9b'):arrow(x,...n,...p,'#9bc')}
+ball(x,...S,22,sc(Q),sg(Q));ball(x,...A,7,'#555');txt(x,'A',A[0],A[1]+20);line(x,...A,...B,'#e0a100',2,[5,4]);ball(x,...B,13,'#c0392b','+');txt(x,'B',B[0],B[1]-24);
+const m=Math.max(Math.abs(Wk),1e-9),h=clamp(Math.abs(Wk)/2e-3*240,0,240);x.fillStyle=Wk>=0?'#1e8e5a':'#c0392b';x.fillRect(690,310-h,36,h);line(x,675,310,745,310);txt(x,'الشغل W',708,335);
+show('o1',`${L('r_A = 9.0 cm')} ، ${L('r_B = '+(rB*100).toFixed(1)+' cm')} ← فرق الجهد ${L('ΔV = '+num(Math.abs(dV)<.5?0:dV)+' V')} ← الشغل ${L('W = qΔV = '+num(Math.abs(dV)<.5?0:Wk)+' J')}<br>${!Q?'لا توجد شحنة مصدر، فلا مجال ولا فرق جهد.':Math.abs(dV)<.5?'⭕ النقطتان على سطح تساوي جهد واحد: لا شغل.':Wk>0?'🟢 بذلتَ شغلًا موجبًا: طاقة وضع النظام زادت.':'🔴 الشغل سالب: المجال هو الذي يبذل الشغل وطاقة الوضع تقل.'}`)};
+drag(c,W,H,(px,py)=>{let dx=px-S[0],dy=py-S[1],r=Math.hypot(dx,dy)||1,n=clamp(r,40,400);if(Math.abs(n-90)<6)n=90;B=[clamp(S[0]+dx/r*n,15,650),clamp(S[1]+dy/r*n,15,H-15)];draw()});onin(['s1q','s1t'],()=>{show('s1qv',v('s1q'));show('s1tv',v('s1t'));draw()});show('s1qv',v('s1q'));show('s1tv',v('s1t'));draw()}
+
+/* ② المجال المنتظم */
+{const [c,x,W,H]=ctx2('c2');let P=[380,.5];const top=50;
+const geo=()=>({E:v('s2e'),d:v('s2d')/100,bot:top+v('s2d')*52});
+const draw=()=>{const {E,d,bot}=geo(),y=bot-P[1]*(bot-top),Vp=E*d*P[1];x.clearRect(0,0,W,H);
+x.fillStyle='#c0392b';x.fillRect(140,top-10,480,10);x.fillStyle='#1769aa';x.fillRect(140,bot,480,10);
+for(let X=170;X<600;X+=52){txt(x,'+',X,top-24,'#c0392b',18);txt(x,'−',X,bot+25,'#1769aa',18);arrow(x,X,top+3,X,bot-3,'#a9b8cc',1+E/3000)}
+line(x,140,y,620,y,'#e0a100',2,[7,5]);ball(x,P[0],y,13,'#c0392b','+');txt(x,num(Vp)+' V',670,y,'#8a6d00');
+arrow(x,105,top,105,bot,'#333');arrow(x,105,bot,105,top,'#333');txt(x,'d',88,(top+bot)/2);txt(x,'E',635,(top+bot)/2+22,'#567');
+show('o2',`بين اللوحين: ${L('ΔV = Ed = ('+E+')('+num(d)+') = '+num(E*d)+' V')}<br>موضع البروتون: الجهد بالنسبة للوح السالب ${L(num(Vp)+' V')} ، والشغل لنقله من اللوح السالب ${L('W = qΔV = '+num(E0*Vp)+' J')}<br>الحركة الأفقية لا تغيّر الجهد (سطح تساوي جهد).`);show('s2ev',E);show('s2dv',v('s2d'))};
+drag(c,W,H,(px,py)=>{const {bot}=geo();P=[clamp(px,155,605),clamp((bot-py)/(bot-top),0,1)];draw()});onin(['s2e','s2d'],draw);draw();
+$('#s2rec').onclick=()=>{const {E,d}=geo();$('#s2tb').insertAdjacentHTML('beforeend',`<tr><td>${E}</td><td>${num(d)}</td><td>${num(E*d)}</td><td>${E}</td></tr>`)};$('#s2clr').onclick=()=>show('s2tb','')}
+
+/* ③ سطوح تساوي الجهد */
+{const [c,x,W,H]=ctx2('c3'),S=[380,210],rA=110;let B=[380,100];
+const draw=()=>{const Q=v('s3q')*1e-9,r=Math.hypot(B[0]-S[0],B[1]-S[1]),dV=K*Q*(1000/r-1000/rA);x.clearRect(0,0,W,H);
+for(let i=0;i<8&&Q;i++){const a=i*Math.PI/4,p=[S[0]+28*Math.cos(a),S[1]+28*Math.sin(a)],n=[S[0]+195*Math.cos(a),S[1]+195*Math.sin(a)];Q>0?arrow(x,...p,...n,'#b9c6d8'):arrow(x,...n,...p,'#b9c6d8')}
+[60,170].forEach(k=>circ(x,...S,k,'#9fb4cf'));circ(x,...S,rA,'#1e8e5a',[]);ball(x,...S,22,sc(Q),sg(Q));ball(x,S[0]+rA,S[1],9,'#1e8e5a');txt(x,'A',S[0]+rA+18,S[1]-14);ball(x,...B,11,'#e0a100','+');txt(x,'B',B[0]+20,B[1]-14);
+const same=Math.abs(r-rA)<.5;show('o3',`${L('V_B − V_A = '+num(same?0:dV)+' V')}<br>${same?'✅ B على سطح تساوي الجهد نفسه: ΔV = 0 والشغل صفر مهما طال المسار.':'B خارج السطح: يوجد فرق جهد. قرّبها من الدائرة الخضراء.'}`);show('s3qv',v('s3q'))};
+drag(c,W,H,(px,py)=>{let dx=px-S[0],dy=py-S[1],r=Math.hypot(dx,dy)||1,n=clamp(r,35,200);if(Math.abs(n-rA)<9)n=rA;B=[S[0]+dx/r*n,S[1]+dy/r*n];draw()});onin(['s3q'],draw);draw()}
+
+/* ④ مليكان */
+{const [c,x,W,H]=ctx2('c4');let mg,n,y;
+const fresh=()=>{n=2+Math.floor(Math.random()*7);mg=Math.round(10+Math.random()*14)*1e-15;y=170;$('#s4v').value=0;$('#s4n').value='';show('s4res','')};
+const Vb=()=>mg*(v('s4d')/100)/(n*E0);
+const info=()=>{const V=v('s4v'),r=V/Vb(),bal=Math.abs(1-r)<Math.max(.006,.6/Vb());show('s4vv',V);show('s4dv',v('s4d'));
+show('o4',`وزن القطرة (من سرعتها الحدية): ${L('F_g = '+num(mg)+' N')}<br>${bal?'✅ القطرة معلقة: '+L('qE = mg')+' عند '+L('ΔV = '+V+' V')+' — احسب الآن '+L('n = mg·d / (ΔV·e)'):r<1?'⬇️ الوزن أكبر من القوة الكهربائية: القطرة تسقط. زد فرق الجهد.':'⬆️ القوة الكهربائية أكبر من الوزن: القطرة ترتفع. قلل فرق الجهد.'}`);return bal};
+let last=0;const frame=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;if($('#c4').offsetParent){const V=v('s4v'),r=V/Vb(),bal=Math.abs(1-r)<Math.max(.006,.6/Vb());if(!bal)y+=clamp(1-r,-1.5,1)*60*dt;y=clamp(y,72,278);
+x.clearRect(0,0,W,H);x.fillStyle=V?'#c0392b':'#888';x.fillRect(160,50,440,12);x.fillStyle=V?'#1769aa':'#888';x.fillRect(160,290,440,12);for(let X=190;X<590&&V;X+=50){txt(x,'+',X,36,'#c0392b',18);txt(x,'−',X,318,'#1769aa',18);arrow(x,X,66,X,284,'#d5deea',1)}
+ball(x,380,y,9,'#e0a100');txt(x,'−',380,y,'#fff',14);if(!bal||1){arrow(x,400,y,400,y+48,'#6c48b8',3);txt(x,'Fg',420,y+40,'#6c48b8');if(V){const l=clamp(48*r,4,90);arrow(x,360,y,360,y-l,'#1e8e5a',3);txt(x,'Fe',338,y-l+6,'#1e8e5a')}}}requestAnimationFrame(frame)};
+onin(['s4v','s4d'],info);$('#s4new').onclick=()=>{fresh();info()};
+$('#s4chk').onclick=()=>{const a=v('s4n');show('s4res',!info()?' ⚠️ علّق القطرة أولًا.':a===n?` ✅ أحسنت! q = ${L(num(n*E0)+' C')}`:' ❌ أعد الحساب، وتذكر تحويل d إلى متر.')};fresh();info();requestAnimationFrame(frame)}
+
+/* ⑤ الكرتان */
+{const [c,x,W,H]=ctx2('c5');let q1,q2,anim=0,linked=false;
+const read=()=>{q1=v('s5q1');q2=v('s5q2');linked=false;cancelAnimationFrame(anim)};
+const draw=(p=null)=>{const r1=v('s5r1'),r2=v('s5r2');['r1','r2','q1','q2'].forEach(k=>show('s5'+k+'v',v('s5'+k)));x.clearRect(0,0,W,H);
+const sph=(X,r,q,name)=>{const R=22+r*7,Y=170;x.fillStyle='#8b6b3d';x.fillRect(X-5,Y+R,10,300-Y-R);x.fillRect(X-40,300,80,10);const g=x.createRadialGradient(X-R/3,Y-R/3,4,X,Y,R);g.addColorStop(0,'#eaf4ff');g.addColorStop(1,'#7fa9d6');ball(x,X,Y,R,g);const m=Math.min(24,Math.round(Math.abs(q)));for(let i=0;i<m;i++){const a=i/m*6.283;txt(x,sg(q),X+(R-9)*Math.cos(a),Y+(R-9)*Math.sin(a),sc(q),16)}txt(x,name,X,Y,'#10243f',22);
+txt(x,'q = '+(+q.toFixed(2))+' nC',X,332);txt(x,'V = '+num(9*q*100/r)+' V',X,356,'#8a6d00')};
+if(linked||p!==null){line(x,200,170,560,170,'#b87333',5)}sph(200,r1,q1,'A');sph(560,r2,q2,'B');
+if(p!==null){const dir=p.d>0?1:-1;for(let i=0;i<4;i++){let t=(p.t*2+i/4)%1;if(dir<0)t=1-t;ball(x,200+360*t,170,6,'#e0a100')}}
+const V1=9*q1*100/r1,V2=9*q2*100/r2,eq=Math.abs(V1-V2)<1;show('o5',`${L('V_A = '+num(V1)+' V')} ، ${L('V_B = '+num(V2)+' V')} ، ${L('ΔV = '+num(eq?0:V1-V2)+' V')} ، الشحنة الكلية ${L((+(q1+q2).toFixed(2))+' nC')}<br>${linked?'✅ اتزان: تساوى الجهدان، والشحنة تتناسب مع نصف القطر.':eq?'الجهدان متساويان: لن تنتقل أي شحنة عند التوصيل.':'يوجد فرق جهد: عند التوصيل تنتقل الشحنة.'}`)};
+$('#s5go').onclick=()=>{const r1=v('s5r1'),r2=v('s5r2'),a=q1,b=q2,f=(a+b)*r1/(r1+r2),dir=Math.sign(a/r1-b/r2)||1;cancelAnimationFrame(anim);let t0;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/2500),e=1-(1-k)**2;q1=a+(f-a)*e;q2=a+b-q1;if(k<1){draw({t:k,d:dir});anim=requestAnimationFrame(step)}else{linked=true;draw()}};anim=requestAnimationFrame(step)};
+$('#s5rs').onclick=()=>{read();draw()};onin(['s5r1','s5r2','s5q1','s5q2'],()=>{read();draw()});read();draw()}
+
+/* ⑥ الموصلات والتأريض */
+{const [c,x,W,H]=ctx2('c6');let shape='solid',k=1,anim=0,grounded=false;
+const pts=()=>{const out=[];if(shape==='pear'){const cx=300,cy=170,R=85,D=240,a=Math.acos(R/D);for(let g=a+.2;g<=2*Math.PI-a-.2;g+=.55)out.push([cx+R*Math.cos(g),cy+R*Math.sin(g),g]);
+for(const s of [1,-1]){const T=[cx+R*Math.cos(a),cy+s*R*Math.sin(a)];for(const t of [.05,.33,.57,.75,.87,.95])out.push([T[0]+(cx+D-T[0])*t,T[1]+(cy-T[1])*t,s*a])}out.push([cx+D,cy,0])}
+else for(let i=0;i<14;i++){const g=i/14*6.283;shape==='car'?out.push([380+200*Math.cos(g),185+95*Math.sin(g),Math.atan2(200*Math.sin(g),95*Math.cos(g))]):out.push([360+95*Math.cos(g),170+95*Math.sin(g),g])}return out};
+const draw=()=>{x.clearRect(0,0,W,H);x.lineWidth=3;x.strokeStyle='#4a6a8f';x.fillStyle='#cfe0f3';x.beginPath();
+if(shape==='pear'){const a=Math.acos(85/240);x.arc(300,170,85,a,2*Math.PI-a);x.lineTo(540,170);x.closePath()}else if(shape==='car')x.ellipse(380,185,200,95,0,0,7);else x.arc(360,170,95,0,7);x.fill();x.stroke();
+if(shape==='hollow'){x.beginPath();x.arc(360,170,68,0,7);x.fillStyle='#fbfdff';x.fill();x.stroke()}
+if(shape==='car'){x.beginPath();x.ellipse(380,185,180,78,0,0,7);x.fillStyle='#fbfdff';x.fill();txt(x,'🧍 آمن',380,185,'#1e8e5a',24);txt(x,'⚡',380,48,'#e0a100',56);ball(x,270,285,26,'#333');ball(x,490,285,26,'#333')}
+pts().forEach(([X,Y,g])=>{if(k>.05){const l=55*k;arrow(x,X+6*Math.cos(g),Y+6*Math.sin(g),X+l*Math.cos(g),Y+l*Math.sin(g),'#d08a8a',1.5);x.globalAlpha=k;ball(x,X,Y,8,'#c0392b','+');x.globalAlpha=1}});
+if(grounded){const X=shape==='car'?200:shape==='pear'?250:300,Y=shape==='car'?240:245;line(x,X,Y,110,320,'#1e8e5a',4);[[34,322],[22,330],[10,338]].forEach(([w,y])=>line(x,110-w,y,110+w,y,'#1e8e5a',3));if(k>.05)ball(x,110+(X-110)*k,320+(Y-320)*k,7,'#e0a100')}
+const msg={solid:'كرة مصمتة: الشحنات على السطح الخارجي بانتظام، والمجال في الداخل صفر.',hollow:'كرة مجوفة: الشحنات على السطح الخارجي فقط، ولا شيء على السطح الداخلي.',pear:'جسم مدبب: الشحنات أكثر تقاربًا عند الطرف الحاد، فالمجال هناك أقوى.',car:'هيكل السيارة: الشحنة على الخارج، والمجال في الداخل صفر.'};show('o6',grounded&&k<=.05?'⏚ تم التأريض: انتقلت الشحنة إلى الأرض وأصبح فرق الجهد بين الموصل والأرض صفرًا.':msg[shape])};
+const reset=()=>{cancelAnimationFrame(anim);k=1;grounded=false;draw()};
+$$('[data-sh]').forEach(b=>b.onclick=()=>{shape=b.dataset.sh;$$('[data-sh]').forEach(t=>t.className='btn '+(t===b?'on':'alt'));reset()});
+$('#s6c').onclick=reset;$('#s6g').onclick=()=>{cancelAnimationFrame(anim);grounded=true;let t0;const f=t=>{t0??=t;k=Math.max(0,1-(t-t0)/2000);draw();if(k>0)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)};draw()}
+
+/* ⑦ المكثف */
+{const [c,x,W,H]=ctx2('c7');
+const draw=()=>{const A=v('s7a'),d=v('s7d'),V=v('s7v'),k=v('s7k'),C=k*.885*A/d,q=C*V;show('s7av',A);show('s7dv',d);show('s7vv',V);x.clearRect(0,0,W,H);
+const w=90+A*.45,gap=20+d*40,cx=190,y1=170-gap/2,y2=170+gap/2;if(k>1){x.fillStyle=k>4?'#d9c9f2':'#f6e7b8';x.fillRect(cx-w/2,y1,w,gap)}x.fillStyle='#c0392b';x.fillRect(cx-w/2,y1-10,w,10);x.fillStyle='#1769aa';x.fillRect(cx-w/2,y2,w,10);
+const m=clamp(Math.round(q/1500),1,Math.floor(w/14));for(let i=0;i<m;i++){const X=cx-w/2+(i+.5)*w/m;txt(x,'+',X,y1-22,'#c0392b',16);txt(x,'−',X,y2+23,'#1769aa',16)}
+const gx=450,gy=290;arrow(x,gx,gy,730,gy,'#333');arrow(x,gx,gy,gx,30,'#333');txt(x,'ΔV (V)',690,315);txt(x,'q (nC)',gx,16);const qmax=5*.885*500/.2*30;const full=C*30;const top=Math.max(full,3000);const Y=val=>gy-val/top*230;line(x,gx,gy,gx+250,Y(full),'#1e8e5a',3);ball(x,gx+250*V/30,Y(q),7,'#c0392b');txt(x,num(q/1000)+' nC',gx+250*V/30-10,Y(q)-18,'#c0392b',13);txt(x,'الميل = C',660,45,'#1e8e5a');
+show('o7',`${L('C = '+num(C)+' pF')} ، ${L('q = CΔV = '+num(q/1000)+' nC')}<br>غيّر فرق الجهد: تتغير q وتبقى ${L('q/ΔV = C')} ثابتة. الطاقة المختزنة (إثراء): ${L('½CΔV² = '+num(.5*C*1e-12*V*V)+' J')}`)};
+onin(['s7a','s7d','s7v','s7k'],draw);draw()}
+
+/* ===== القوانين والتطبيقات ===== */
+const LAWS=[
+{t:'فرق الجهد الكهربائي',f:'ΔV = W / q',w:'W الشغل (J) ، q الشحنة المنقولة (C)',i:[['W (J)',8],['q (C)',4]],g:([W,q])=>W/q,u:'V',s:([W,q],r)=>`ΔV = ${W} / ${q} = ${num(r)} V`,ask:'ما فرق الجهد؟'},
+{t:'الشغل المبذول',f:'W = q ΔV',w:'إعادة ترتيب تعريف فرق الجهد',i:[['q (C)',3],['ΔV (V)',1.5]],g:([q,V])=>q*V,u:'J',s:([q,V],r)=>`W = (${q})(${V}) = ${num(r)} J`,ask:'ما الشغل اللازم؟'},
+{t:'المجال المنتظم',f:'ΔV = E d',w:'E شدة المجال (N/C) ، d المسافة باتجاه المجال (m)',i:[['E (N/C)',6000],['d (m)',0.05]],g:([E,d])=>E*d,u:'V',s:([E,d],r)=>`ΔV = (${E})(${d}) = ${num(r)} V`,ask:'ما فرق الجهد بين اللوحين؟'},
+{t:'شحنة قطرة معلقة',f:'q = mg d / ΔV',w:'من اتزان القوتين: qE = mg',i:[['mg (×10⁻¹⁴ N)',2.4],['d (cm)',1.2],['ΔV (V)',450]],g:([m,d,V])=>m*1e-14*d/100/V,u:'C',s:([m,d,V],r)=>`q = (${m}×10⁻¹⁴)(${d/100}) / ${V} = ${num(r)} C`,ask:'ما شحنة القطرة؟'},
+{t:'تكمية الشحنة',f:'q = n e',w:'n عدد صحيح من الإلكترونات ، e = 1.60×10⁻¹⁹ C',i:[['q (×10⁻¹⁹ C)',6.4]],g:([q])=>q/1.6,u:'إلكترون',s:([q],r)=>`n = ${q}×10⁻¹⁹ / 1.60×10⁻¹⁹ = ${num(r)}`,ask:'ما عدد الإلكترونات الفائضة؟'},
+{t:'السعة الكهربائية',f:'C = q / ΔV',w:'q شحنة أحد اللوحين (C) ، ΔV فرق الجهد (V)',i:[['q (µC)',180],['ΔV (V)',30]],g:([q,V])=>q/V,u:'µF',s:([q,V],r)=>`C = ${q} µC / ${V} V = ${num(r)} µF`,ask:'ما سعة المكثف؟'},
+{t:'كرتان متماثلتان متلامستان',f:'q′ = (q₁ + q₂) / 2',w:'للكرتين المتماثلتين فقط',i:[['q₁ (nC)',10],['q₂ (nC)',-4]],g:([a,b])=>(a+b)/2,u:'nC',s:([a,b],r)=>`q′ = (${a} + (${b})) / 2 = ${num(r)} nC`,ask:'ما شحنة كل كرة بعد التلامس؟'},
+{t:'كرتان مختلفتان متصلتان',f:'q_A / r_A = q_B / r_B',w:'من تساوي الجهدين: kq_A/r_A = kq_B/r_B (إثراء)',i:[['q الكلية (nC)',40],['r_A (cm)',2],['r_B (cm)',6]],g:([Q,a,b])=>Q*b/(a+b),u:'nC',s:([Q,a,b],r)=>`q_B = ${Q}×${b}/(${a}+${b}) = ${num(r)} nC`,ask:'ما شحنة الكرة B؟'}];
+LAWS.forEach((l,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<h3>${l.t}</h3><div class="law">${L(l.f)}</div><p>${fm(l.w)}</p><b>تطبيق: ${l.ask}</b><div class="ctrl">${l.i.map(([n,val])=>`<label>${fm(n)}<input type="number" step="any" value="${val}" style="width:100%"></label>`).join('')}</div><input class="ans" type="number" step="any" placeholder="إجابتك (${l.u})" style="width:140px"><button class="btn g">تحقّق</button><button class="btn alt">الحل</button><div class="why hidden"></div>`;
+const vals=()=>$$('.ctrl input',d).map(e=>+e.value),out=$('.why',d),[b1,b2]=$$('.btn',d);
+const sol=()=>{const a=vals(),r=l.g(a);return L(l.s(a,r))};
+b1.onclick=()=>{const r=l.g(vals()),a=$('.ans',d).value;out.classList.remove('hidden');out.innerHTML=a===''?'اكتب إجابتك أولًا (للأعداد الصغيرة استخدم الصيغة 6.4e-19).':Math.abs(+a-r)<=Math.abs(r)*.02+1e-30?'✅ إجابة صحيحة<br>'+sol():'❌ حاول مرة أخرى'};
+b2.onclick=()=>{out.classList.remove('hidden');out.innerHTML=sol()};
+$$('.ctrl input',d).forEach(e=>e.oninput=()=>out.classList.add('hidden'));$('#laws').appendChild(d)});
+
+/* ===== المسائل ===== */
+const PR=[
+[16,'المجال بين لوحين فلزيين واسعين متوازيين 6000 N/C والمسافة بينهما 0.05 m. احسب فرق الجهد.','E = 6000 N/C , d = 0.05 m','ΔV = Ed','ΔV = (6000)(0.05)','ΔV = 3.0×10² V'],
+[17,'قراءة فولتمتر متصل بلوحين متوازيين 400 V والمسافة بينهما 0.020 m. احسب المجال.','ΔV = 400 V , d = 0.020 m','E = ΔV/d','E = 400/0.020','E = 2.0×10⁴ N/C'],
+[18,'طُبق فرق جهد 125 V على لوحين متوازيين فتولد مجال 4.25×10³ N/C. ما البعد بين اللوحين؟','ΔV = 125 V , E = 4.25×10³ N/C','d = ΔV/E','d = 125/4250','d = 2.94×10⁻² m'],
+[19,'ما الشغل المبذول لتحريك شحنة 3.0 C خلال فرق جهد 1.5 V؟','q = 3.0 C , ΔV = 1.5 V','W = qΔV','W = (3.0)(1.5)','W = 4.5 J'],
+[20,'بطارية سيارة جهدها 12 V تختزن شحنة 1.44×10⁶ C. ما الشغل الذي يمكن أن تبذله قبل إعادة شحنها؟','ΔV = 12 V , q = 1.44×10⁶ C','W = qΔV','W = (1.44×10⁶)(12)','W = 1.7×10⁷ J'],
+[21,'تعرض إلكترون في أنبوب الأشعة المهبطية لفرق جهد 18000 V. ما الشغل المبذول عليه؟','q = 1.60×10⁻¹⁹ C , ΔV = 18000 V','W = qΔV','W = (1.60×10⁻¹⁹)(1.8×10⁴)','W = 2.9×10⁻¹⁵ J'],
+[22,'المجال في مسارع جسيمات 4.5×10⁵ N/C. ما الشغل لتحريك بروتون مسافة 25 cm؟','E = 4.5×10⁵ N/C , d = 0.25 m , q = 1.60×10⁻¹⁹ C','W = qEd','W = (1.60×10⁻¹⁹)(4.5×10⁵)(0.25)','W = 1.8×10⁻¹⁴ J'],
+[23,'تسقط قطرة زيت في جهاز مليكان دون مجال كهربائي. ما القوى المؤثرة فيها؟ وإذا سقطت بسرعة ثابتة فصف القوى.','لا يوجد مجال كهربائي','قانونا نيوتن الأول والثاني','الوزن إلى أسفل ، ومقاومة الهواء إلى أعلى','عند السرعة الثابتة: القوتان متساويتان مقدارًا ومتعاكستان، والمحصلة صفر'],
+[24,'علقت قطرة وزنها 1.9×10⁻¹⁴ N في مجال 6.0×10⁴ N/C. ما شحنتها؟ وما عدد الإلكترونات الفائضة؟','F_g = 1.9×10⁻¹⁴ N , E = 6.0×10⁴ N/C','q = F_g/E , n = q/e','q = 1.9×10⁻¹⁴ / 6.0×10⁴ = 3.2×10⁻¹⁹ C','n = 2'],
+[25,'قطرة وزنها 6.4×10⁻¹⁵ N تحمل إلكترونًا فائضًا واحدًا. ما شدة المجال اللازم لتعليقها؟','F_g = 6.4×10⁻¹⁵ N , q = 1.60×10⁻¹⁹ C','E = F_g/q','E = 6.4×10⁻¹⁵ / 1.60×10⁻¹⁹','E = 4.0×10⁴ N/C'],
+[26,'علقت قطرة موجبة وزنها 1.2×10⁻¹⁴ N بين لوحين البعد بينهما 0.64 cm وفرق الجهد 240 V. ما شحنتها؟ وكم إلكترونًا فقدت؟','F_g = 1.2×10⁻¹⁴ N , d = 0.0064 m , ΔV = 240 V','q = F_g d/ΔV , n = q/e','q = (1.2×10⁻¹⁴)(0.0064)/240 = 3.2×10⁻¹⁹ C','n = 2'],
+['إثرائية 1','مكثف سعته 6.8 µF وفرق الجهد بين طرفيه 24 V. ما شحنته؟','C = 6.8×10⁻⁶ F , ΔV = 24 V','q = CΔV','q = (6.8×10⁻⁶)(24)','q = 1.6×10⁻⁴ C'],
+['إثرائية 2','مكثفان شحنة كل منهما 3.5×10⁻⁴ C وسعتاهما 3.3 µF و 6.8 µF. أيهما فرق جهده أكبر؟','q = 3.5×10⁻⁴ C','ΔV = q/C','ΔV₁ = 106 V , ΔV₂ = 51 V','الأصغر سعة (3.3 µF) فرق جهده أكبر']];
+PR.forEach(([n,q,g,law,sub,res])=>{const d=document.createElement('div');d.className='card';const k='p'+n;const rows=[['المعطيات',g],['القانون',law],['التعويض',sub],['الناتج النهائي',res]];
+d.innerHTML=`<h3>مسألة ${n}</h3><p data-e="${k}">${ED.t[k]??fm(q)}</p><button class="btn">الخطوة التالية</button><button class="btn alt">الحل كاملًا</button>`+rows.map(([a,b])=>`<div class="step hidden"><b>${a}:</b> ${fm(b)}</div>`).join('');
+const [b1,b2]=$$('.btn',d),st=$$('.step',d);b1.onclick=()=>{const h=st.find(s=>s.classList.contains('hidden'));h&&h.classList.remove('hidden')};b2.onclick=()=>{const all=st.every(s=>!s.classList.contains('hidden'));st.forEach(s=>s.classList.toggle('hidden',all))};$('#probs').appendChild(d)});
+$('#allsol').onclick=()=>{const s=$$('#probs .step'),any=s.some(e=>e.classList.contains('hidden'));s.forEach(e=>e.classList.toggle('hidden',!any))};
+
+/* ===== التعريفات والوحدات ===== */
+const DEFS=[
+['def','طاقة الوضع الكهربائية','الطاقة المختزنة في نظام من الشحنات نتيجة مواضعها، وتزداد ببذل شغل ضد القوة الكهربائية.'],
+['def','فرق الجهد الكهربائي','الشغل اللازم لتحريك شحنة اختبار موجبة بين نقطتين في مجال كهربائي مقسومًا على مقدار تلك الشحنة.'],
+['def','سطح تساوي الجهد','موضعان أو أكثر داخل المجال الكهربائي فرق الجهد بينها صفر.'],
+['def','المجال الكهربائي المنتظم','مجال ثابت المقدار والاتجاه، كالمجال بين لوحين متوازيين مشحونين.'],
+['def','تكمية الشحنة','شحنة أي جسم مضاعف صحيح لشحنة الإلكترون.'],
+['def','التأريض','وصل الجسم بالأرض للتخلص من الشحنات الزائدة.'],
+['def','المكثف الكهربائي','جهاز لتخزين الشحنات، يتكون من موصلين بينهما مادة عازلة.'],
+['def','السعة الكهربائية','النسبة بين الشحنة على أحد لوحي المكثف وفرق الجهد بينهما.'],
+['def','قارورة ليدن','أول أداة استخدمت لتخزين الشحنات الكهربائية (1746م).'],
+['def','شحنة الاختبار','شحنة موجبة صغيرة تستخدم لاختبار المجال الكهربائي دون أن تؤثر فيه.'],
+['unit','الفولت V','وحدة فرق الجهد: 1 V = 1 J/C'],
+['unit','الفاراد F','وحدة السعة الكهربائية: 1 F = 1 C/V'],
+['unit','الكولوم C','وحدة الشحنة، ويعادل شحنة 6.24×10¹⁸ إلكترونًا.'],
+['unit','الجول J','وحدة الشغل والطاقة: 1 J = 1 N·m'],
+['unit','نيوتن لكل كولوم N/C','وحدة شدة المجال الكهربائي، وتكافئ V/m'],
+['unit','الإلكترون فولت eV','وحدة طاقة (إثراء): 1 eV = 1.60×10⁻¹⁹ J']];
+let dflt='all';const drawDefs=()=>{const s=$('#dsearch').value.trim();$('#defgrid').innerHTML=DEFS.map((d,i)=>[d,i]).filter(([d])=>(dflt==='all'||d[0]===dflt)&&(d[1]+d[2]).includes(s)).map(([[t,n,x],i])=>`<div class="card"><span class="tag ${t==='unit'?'t':''}">${t==='def'?'تعريف':'وحدة قياس'}</span><h3>${fm(n)}</h3><p data-e="d${i}">${ED.t['d'+i]??fm(x)}</p></div>`).join('');setEditable()};
+$$('[data-f]').forEach(b=>b.onclick=()=>{dflt=b.dataset.f;$$('[data-f]').forEach(t=>t.className='btn '+(t===b?'on':'alt'));drawDefs()});$('#dsearch').oninput=drawDefs;
+
+/* ===== التقويم ===== */
+let ans=store.get('ans')||{},part=0;
+const getQ=i=>ED.q[i]||BANK[i];
+const added=()=>Object.keys(ED.q).map(Number).filter(i=>i>=100).sort((a,b)=>a-b);
+const rnd=n=>{let t=Math.imul(n^0x9e3779b9,0x85ebca6b);t=Math.imul(t^(t>>>13),0xc2b2ae35);return (t^(t>>>16))>>>0};
+const order=i=>{const o=[0,1,2,3];for(let k=3;k>0;k--){const j=rnd(i*4+k)%(k+1);[o[k],o[j]]=[o[j],o[k]]}return o};
+const ids=p=>p<5?[...Array(20)].map((_,k)=>p*20+k):added();
+const score=list=>({done:list.filter(i=>i in ans).length,right:list.filter(i=>ans[i]===0).length});
+const all=[...Array(100)].map((_,i)=>i);
+function qCard(i,k){const q=getQ(i),done=i in ans;return `<div class="card" data-q="${i}"><span class="tag">سؤال ${i<100?i+1:k+1}</span><span class="tag h">${q[6]}</span>${q[7]?'<span class="tag t">من التجميعات</span>':''}<h3>${fm(q[0])}</h3>`+order(i).map((o,j)=>`<button class="opt${done?(o===0?' ok':ans[i]===o?' no':''):''}" data-o="${o}" ${done?'disabled':''}><b>${'أبجد'[j]})</b> ${fm(q[1+o])}</button>`).join('')+(done?`<div class="why">${ans[i]===0?'✅ أحسنت. ':'❌ الإجابة الصحيحة: <b>'+fm(q[1])+'</b>. '}<br>💡 <b>فكرة السؤال:</b> ${fm(q[5])}</div>`:'')+'</div>'}
+function quizHead(){const s=score(all);show('qscore',`أجبت عن ${s.done} من 100 — الصحيح: ${s.right}`);$('#qbar').style.width=s.done+'%';
+$('#parts').innerHTML=PARTS.concat(added().length?['أسئلة المعلم']:[]).map((n,p)=>{const t=score(ids(p));return `<button class="btn ${p===part?'on':'alt'}" data-part="${p}">${n} (${t.done}/${ids(p).length})</button>`}).join('')}
+function drawQuiz(){quizHead();const t=score(ids(part));$('#qlist').innerHTML=ids(part).map(qCard).join('')+`<div class="card noprint"><b>درجة هذا الجزء: <bdi dir="ltr" id="pscore">${t.right} / ${ids(part).length}</bdi></b><br><button class="btn r" id="redo">إعادة هذا الجزء</button><button class="btn" id="nextp">${part<4?'الجزء التالي':'إلى الشهادة'}</button></div>`}
+$('#parts').onclick=e=>{const b=e.target.closest('[data-part]');if(b){part=+b.dataset.part;drawQuiz()}};
+$('#qlist').onclick=e=>{const o=e.target.closest('.opt');if(e.target.id==='redo'){if(confirm('سيتم مسح إجابات هذا الجزء. متابعة؟')){ids(part).forEach(i=>delete ans[i]);store.set('ans',ans);drawQuiz()}return}
+if(e.target.id==='nextp'){if(part<4){part++;drawQuiz();scrollTo(0,0)}else go('certp');return}
+if(!o||o.disabled)return;const card=o.closest('[data-q]'),i=+card.dataset.q;ans[i]=+o.dataset.o;store.set('ans',ans);const k=ids(part).indexOf(i);card.outerHTML=qCard(i,k);quizHead();show('pscore',score(ids(part)).right+' / '+ids(part).length)};
+drawQuiz();
+
+/* ===== الشهادة ===== */
+$('#sname').value=store.get('name')||'';
+$('#mkcert').onclick=()=>{const n=$('#sname').value.trim(),s=score(all);$('#cert').classList.add('hidden');$('#prcert').classList.add('hidden');
+if(!n)return show('certmsg','⚠️ اكتب اسم الطالب.');if(s.done<100)return show('certmsg',`⚠️ أكمل جميع الأسئلة أولًا (بقي ${100-s.done}).`);
+store.set('name',n);show('certmsg','');$('#cname').textContent=n;show('cgrade',L(s.right+' / 100'));show('crate','التقدير: '+(s.right>=90?'ممتاز':s.right>=80?'جيد جدًا':s.right>=70?'جيد':s.right>=60?'مقبول':'يحتاج إلى مراجعة'));$('#cert h2').textContent=s.right>=60?'🏅 شهادة إتقان':'📜 شهادة مشاركة';show('cdate','التاريخ: '+new Date().toLocaleDateString('ar-SA-u-ca-gregory'));$('#cert').classList.remove('hidden');$('#prcert').classList.remove('hidden')};
+$('#prcert').onclick=()=>window.print();
+
+/* ===== لوحة المعلم ===== */
+let admin=false;
+const hashPin=s=>{let x=2166136261;for(let r=0;r<5000;r++)for(const c of s+r)x=Math.imul(x^c.charCodeAt(0),16777619)>>>0;return x};
+const lockUI=()=>{$('#adminarea').classList.toggle('hidden',!admin);$('#login').classList.toggle('hidden',admin)};
+// لا يُنفذ أي أمر تعديل قبل تسجيل دخول الأدمن
+['#adminarea','#editbar'].forEach(s=>$(s).addEventListener('click',e=>{if(!admin){e.stopPropagation();e.preventDefault()}},true));
+$('#loginf').onsubmit=e=>{e.preventDefault();const p=$('#pin').value.trim().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632);$('#pin').value='';if(hashPin(p)===175832245){admin=true;show('pinmsg','');lockUI()}else show('pinmsg','❌ الرقم السري غير صحيح')};
+function setEditable(){const on=document.body.classList.contains('editing');$$('[data-e]').forEach(e=>e.contentEditable=on)}
+const saveEdits=()=>store.set('edits',ED);
+function collect(){$$('[data-e]').forEach(e=>{if(e.dataset.dirty){ED.t[e.dataset.e]=e.innerHTML}});return saveEdits()}
+document.addEventListener('input',e=>{const t=e.target.closest&&e.target.closest('[data-e]');if(t&&document.body.classList.contains('editing')){t.dataset.dirty=1;ED.t[t.dataset.e]=t.innerHTML}});
+$('#edon').onclick=()=>{document.body.classList.add('editing');$('#editbar').classList.remove('hidden');setEditable();go('home')};
+$('#edoff').onclick=()=>{collect();document.body.classList.remove('editing');$('#editbar').classList.add('hidden');setEditable()};
+$('#edsave').onclick=()=>alert(collect()?'✅ حُفظت التعديلات في هذا المتصفح. لتوزيعها: لوحة المعلم ← تنزيل النسخة المعدلة.':'تعذر الحفظ في المتصفح. استخدم زر التنزيل من لوحة المعلم.');
+let editing=null;
+const fill=a=>{$('#eq').value=a?a[0]:'';[0,1,2,3].forEach(k=>$('#eo'+k).value=a?a[1+k]:'');$('#ei').value=a?a[5]:''};
+$('#eload').onclick=()=>{const n=v('en');if(!(n>=1&&n<=100))return show('emsg','أدخل رقمًا من 1 إلى 100');editing=n-1;fill(getQ(editing));show('emsg','تحرير السؤال '+n)};
+$('#enew').onclick=()=>{editing=Math.max(99,...added())+1;fill(null);show('emsg','سؤال جديد')};
+$('#esave').onclick=()=>{const a=[$('#eq').value.trim(),...[0,1,2,3].map(k=>$('#eo'+k).value.trim()),$('#ei').value.trim()];if(editing===null)return show('emsg','حمّل سؤالًا أو اختر «سؤال جديد»');if(a.slice(0,5).some(s=>!s))return show('emsg','أكمل نص السؤال والخيارات الأربعة');
+const old=getQ(editing);ED.q[editing]=[...a,old?old[6]:'تطبيق',old?old[7]:0];delete ans[editing];store.set('ans',ans);const ok=saveEdits();drawQuiz();show('emsg',ok?'✅ تم الحفظ':'حُفظ مؤقتًا، نزّل النسخة المعدلة')};
+$('#logout').onclick=()=>{$('#edoff').click();admin=false;editing=null;fill(null);show('emsg','');lockUI()};
+$('#dl').onclick=()=>{collect();const json=JSON.stringify(ED).replace(/</g,'\\u003c');const html=PRISTINE.replace(/(<script type="application\/json" id="edits">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download='منصة المجالات الكهربائية.html';document.body.appendChild(a);a.click();a.remove()};
+$('#rsedit').onclick=()=>{if(confirm('حذف تعديلاتك المحفوظة في هذا المتصفح؟')){store.del('edits');location.reload()}};
+$('#rsans').onclick=()=>{if(confirm('مسح كل الإجابات والاسم من هذا الجهاز؟')){['ans','name','kwl'].forEach(k=>store.del(k));location.reload()}};
+drawDefs();
+
+</script>
+</body>
+</html>
